@@ -82,6 +82,7 @@ export const CLINIC_INFO = {
   fridayNote: 'الجمعة: مغلق',
   email: 'care@nudraclinic.sa',
   heroImage: '/src/assets/images/hero_arabic_doctor_cutout.png',
+  heroVideo: '/assets/aistudio/Medical_promotional_video_animation_c34e75ba-ezgif.com-video-merger_e7ec091d.mp4',
   suiteImage: '/src/assets/images/clinic_suite_experience_1798213073442.jpg',
 };
 

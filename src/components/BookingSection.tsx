@@ -413,7 +413,7 @@ export function BookingSection({
                             onClick={() => setTimeSlot(slot.value)}
                             className={`min-h-[42px] px-4 py-2 rounded-xl border text-[13.5px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                               isSelected
-                                ? 'bg-[#168A8B] dark:bg-[#2FB3B5] text-white dark:text-[#072022] border-[#168A8B] dark:border-[#2FB3B5] shadow-[0_6px_14px_rgba(22, 138, 139,0.22)] dark:shadow-none'
+                                ? 'bg-[#168A8B] dark:bg-[#2FB3B5] text-white dark:text-[#072022] border-[#168A8B] dark:border-[#2FB3B5] shadow-[0_6px_14px_rgba(22,138,139,0.22)] dark:shadow-none'
                                 : 'bg-white dark:bg-[#142A2E] text-[#132629] dark:text-[#EAF4F3] border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5]'
                             }`}
                           >
@@ -510,7 +510,7 @@ export function BookingSection({
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full min-h-[54px] rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-6 py-3.5 text-[15.5px] font-bold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors duration-200 cursor-pointer shadow-[0_10px_24px_rgba(22, 138, 139,0.22)] dark:shadow-none"
+                    className="w-full min-h-[54px] rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-6 py-3.5 text-[15.5px] font-bold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors duration-200 cursor-pointer shadow-[0_10px_24px_rgba(22,138,139,0.22)] dark:shadow-none"
                   >
                     تأكيد طلب الحجز
                   </button>
@@ -547,7 +547,7 @@ export function BookingSection({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
               transition={{ duration: 0.28, ease: EASE_SETTLE }}
-              className="relative z-10 w-full max-w-lg rounded-[24px] bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] p-6 sm:p-8 shadow-[0_24px_60px_rgba(9, 21, 23,0.3)]"
+              className="relative z-10 w-full max-w-lg rounded-[24px] bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] p-6 sm:p-8 shadow-[0_24px_60px_rgba(9,21,23,0.3)]"
             >
               <button
                 type="button"

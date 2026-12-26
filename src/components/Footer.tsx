@@ -118,7 +118,7 @@ export function Footer() {
         rel="noopener noreferrer"
         aria-label="التواصل السريع عبر واتساب"
         title="تواصل عبر واتساب"
-        className="fixed bottom-5 left-5 z-40 w-[52px] h-[52px] rounded-full bg-[#168A8B] dark:bg-[#2FB3B5] text-white dark:text-[#072022] border-2 border-white/80 dark:border-[#091517] shadow-[0_10px_28px_rgba(14, 77, 81,0.34)] flex items-center justify-center hover:bg-[#117172] dark:hover:bg-[#3FC3C5] hover:scale-105 transition-all duration-200"
+        className="fixed bottom-5 left-5 z-40 w-[52px] h-[52px] rounded-full bg-[#168A8B] dark:bg-[#2FB3B5] text-white dark:text-[#072022] border-2 border-white/80 dark:border-[#091517] shadow-[0_10px_28px_rgba(14,77,81,0.34)] flex items-center justify-center hover:bg-[#117172] dark:hover:bg-[#3FC3C5] hover:scale-105 transition-all duration-200"
       >
         <MessageCircle className="h-5.5 w-5.5" strokeWidth={2} aria-hidden="true" />
       </a>
