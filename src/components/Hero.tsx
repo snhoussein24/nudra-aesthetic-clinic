@@ -106,7 +106,7 @@ export function Hero({ onBookClick }: HeroProps) {
               <button
                 type="button"
                 onClick={onBookClick}
-                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-7 py-3 text-[15px] font-semibold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors duration-200 whitespace-nowrap cursor-pointer shadow-[0_10px_24px_rgba(22,138,139,0.22)] dark:shadow-none"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-7 py-3 text-[15px] font-semibold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors duration-200 whitespace-nowrap cursor-pointer shadow-[0_10px_24px_rgba(22, 138, 139,0.22)] dark:shadow-none"
               >
                 <span>احجز موعدك الآن</span>
                 <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -116,7 +116,7 @@ export function Hero({ onBookClick }: HeroProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] rounded-xl border border-[#C6E1E0] dark:border-[#244A50] bg-white dark:bg-[#0F2023] px-6 py-3 text-[15px] font-medium text-[#0E4D51] dark:text-[#EAF4F3] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] hover:bg-[#E7F5F4]/60 dark:hover:bg-[#142A2E] transition-colors duration-200 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] rounded-xl border border-[#C6E1E0] dark:border-[#244A50] bg-white dark:bg-[#0F2023] px-6 py-3 text-[15px] font-medium text-[#0E4D51] dark:text-[#EAF4F3] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] hover:bg-[#EAF4F3]/60 dark:hover:bg-[#142A2E] transition-colors duration-200 whitespace-nowrap"
               >
                 <MessageCircle
                   className="h-4 w-4 shrink-0 text-[#168A8B] dark:text-[#2FB3B5]"
@@ -182,7 +182,7 @@ export function Hero({ onBookClick }: HeroProps) {
                   strokeWidth="2.4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-[#168A8B]/70 dark:text-[#6EE2E4]/75"
+                  className="text-[#168A8B]/70 dark:text-[#6CE0E2]/75"
                 />
 
                 {/* Subtle molecular hydration hexagons (beauty-science motif) */}
@@ -222,7 +222,7 @@ export function Hero({ onBookClick }: HeroProps) {
                 {/* Subtle four-point radiance sparkles */}
                 <path
                   d="M112 212 L115 221 L124 224 L115 227 L112 236 L109 227 L100 224 L109 221 Z"
-                  className="fill-[#168A8B]/50 dark:fill-[#6EE2E4]/55"
+                  className="fill-[#168A8B]/50 dark:fill-[#6CE0E2]/55"
                 />
               </svg>
 
@@ -236,7 +236,7 @@ export function Hero({ onBookClick }: HeroProps) {
               <ImageWithFallback
                 src={CLINIC_INFO.heroImage}
                 alt="طبيب استشاري عربي مبتسم في عيادة نُضرة للتجميل والجلدية"
-                className="w-full h-auto object-contain drop-shadow-[0_18px_32px_rgba(14,77,81,0.14)] dark:drop-shadow-[0_22px_38px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)]"
+                className="w-full h-auto object-contain drop-shadow-[0_18px_32px_rgba(14, 77, 81,0.14)] dark:drop-shadow-[0_22px_38px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)]"
                 fallbackTitle="عيادة نُضرة للتجميل والجلدية"
                 loading="eager"
               />
@@ -247,7 +247,7 @@ export function Hero({ onBookClick }: HeroProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.35, ease: EASE_SETTLE }}
-              className="hidden sm:flex z-20 items-center gap-3 absolute top-[16%] right-0 lg:-right-2 bg-white/95 dark:bg-[#0F2023]/95 backdrop-blur-sm border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-4 py-3 shadow-[0_10px_28px_rgba(14,77,81,0.1)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+              className="hidden sm:flex z-20 items-center gap-3 absolute top-[16%] right-0 lg:-right-2 bg-white/95 dark:bg-[#0F2023]/95 backdrop-blur-sm border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-4 py-3 shadow-[0_10px_28px_rgba(14, 77, 81,0.1)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
             >
               <div className="w-10 h-10 rounded-xl bg-[#E3F3F2] dark:bg-[#173539] text-[#168A8B] dark:text-[#2FB3B5] flex items-center justify-center shrink-0">
                 <Stethoscope className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
@@ -266,7 +266,7 @@ export function Hero({ onBookClick }: HeroProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.45, ease: EASE_SETTLE }}
-              className="hidden sm:flex z-20 items-center gap-3 absolute bottom-[10%] left-0 lg:-left-2 bg-white/95 dark:bg-[#0F2023]/95 backdrop-blur-sm border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-4 py-3 shadow-[0_10px_28px_rgba(14,77,81,0.1)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+              className="hidden sm:flex z-20 items-center gap-3 absolute bottom-[10%] left-0 lg:-left-2 bg-white/95 dark:bg-[#0F2023]/95 backdrop-blur-sm border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-4 py-3 shadow-[0_10px_28px_rgba(14, 77, 81,0.1)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
             >
               <div className="w-10 h-10 rounded-xl bg-[#EBF3FD] dark:bg-[#162C3D] text-[#3B77C4] dark:text-[#6FA8EC] flex items-center justify-center shrink-0">
                 <ShieldCheck className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
