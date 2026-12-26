@@ -97,10 +97,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 key={category}
                 type="button"
                 onClick={() => setActiveTab((prev) => (prev === category ? 'الكل' : category))}
-                className={`group flex flex-col items-center justify-center gap-3 rounded-2xl p-5 border transition-all duration-200 cursor-pointer ${
+                className={`card-elevated card-elevated-hover group flex flex-col items-center justify-center gap-3 rounded-2xl p-5 border cursor-pointer ${
                   isSelected
-                    ? 'bg-white dark:bg-[#142A2E] border-[#168A8B] dark:border-[#2FB3B5] shadow-[0_8px_24px_rgba(22,138,139,0.1)] dark:shadow-none'
-                    : 'bg-white/90 dark:bg-[#0F2023] border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B]/60 dark:hover:border-[#2FB3B5]/60'
+                    ? 'bg-white dark:bg-[#142A2E] border-[#168A8B] dark:border-[#2FB3B5]'
+                    : 'bg-white dark:bg-[#0F2023] border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B]/60 dark:hover:border-[#2FB3B5]/60'
                 }`}
               >
                 <span
@@ -170,7 +170,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     delay: Math.min(index * 0.03, 0.18),
                     ease: EASE_SETTLE,
                   }}
-                  className="group bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(14,77,81,0.08)] dark:hover:shadow-[0_14px_32px_rgba(0,0,0,0.3)]"
+                  className="card-elevated card-elevated-hover group bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-2xl p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-4">

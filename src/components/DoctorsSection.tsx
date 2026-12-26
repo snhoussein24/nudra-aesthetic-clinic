@@ -32,7 +32,7 @@ export function DoctorsSection({ onConsultDoctor }: DoctorsSectionProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
           {DOCTORS.map((doctor, index) => (
             <Reveal key={doctor.id} delay={index * 0.08}>
-              <article className="group h-full bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-[24px] overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(14,77,81,0.1)] dark:hover:shadow-[0_16px_38px_rgba(0,0,0,0.35)]">
+              <article className="card-elevated card-elevated-hover group h-full bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-[24px] overflow-hidden flex flex-col">
                 <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#E3F3F2] dark:bg-[#142A2E]">
                   <ImageWithFallback
                     src={doctor.image}

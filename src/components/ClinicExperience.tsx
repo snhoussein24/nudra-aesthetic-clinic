@@ -29,7 +29,7 @@ export function ClinicExperience() {
                 className="pattern-dots absolute -bottom-3 -right-3 w-24 h-20 rounded-lg pointer-events-none hidden sm:block"
                 aria-hidden="true"
               />
-              <div className="relative z-10 w-full aspect-[4/3] rounded-[24px] overflow-hidden border border-[#D8EAE9] dark:border-[#1E3A3F] bg-[#E3F3F2] dark:bg-[#0F2023]">
+              <div className="card-elevated relative z-10 w-full aspect-[4/3] rounded-[24px] overflow-hidden border border-[#D8EAE9] dark:border-[#1E3A3F] bg-[#E3F3F2] dark:bg-[#0F2023]">
                 <ImageWithFallback
                   src={CLINIC_INFO.suiteImage}
                   alt="جناح علاج خاص ومعقم داخل عيادة نُضرة للتجميل والجلدية"

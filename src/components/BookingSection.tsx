@@ -238,7 +238,7 @@ export function BookingSection({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className={`bg-[#F5FBFB] dark:bg-[#0F2023] border rounded-[24px] p-6 sm:p-8 transition-colors duration-300 ${
+              className={`card-elevated bg-[#F5FBFB] dark:bg-[#0F2023] border rounded-[24px] p-6 sm:p-8 transition-colors duration-300 ${
                 justSelectedNotice
                   ? 'border-[#168A8B] dark:border-[#2FB3B5]'
                   : 'border-[#D8EAE9] dark:border-[#1E3A3F]'

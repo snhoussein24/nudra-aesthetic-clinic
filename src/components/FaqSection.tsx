@@ -28,7 +28,7 @@ export function FaqSection() {
           </h2>
         </Reveal>
 
-        <div className="bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-[24px] divide-y divide-[#D8EAE9] dark:divide-[#1E3A3F] overflow-hidden shadow-[0_8px_24px_rgba(14,77,81,0.04)] dark:shadow-none">
+        <div className="card-elevated bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-[24px] divide-y divide-[#D8EAE9] dark:divide-[#1E3A3F] overflow-hidden">
           {FAQS.map((item) => {
             const isOpen = openId === item.id;
             return (

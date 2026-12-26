@@ -16,6 +16,7 @@ import {
   type MetricIconKey,
 } from '../data/clinicData';
 import { ImageWithFallback } from './ImageWithFallback';
+import { CountUpMetric } from './CountUpMetric';
 
 interface HeroProps {
   onBookClick: () => void;
@@ -287,19 +288,19 @@ export function Hero({ onBookClick }: HeroProps) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.3, ease: EASE_SETTLE }}
-          className="relative z-10 mt-10 lg:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4"
+          className="relative z-10 mt-10 lg:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
           aria-label="أبرز مؤشرات الثقة"
         >
           {METRICS.map((item) => (
             <div
               key={item.label}
-              className="bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-5 py-5 sm:px-6 sm:py-6 flex flex-col items-center lg:items-start text-center lg:text-right shadow-[0_6px_20px_rgba(14,77,81,0.04)] dark:shadow-none"
+              className="card-elevated card-elevated-hover bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B]/60 dark:hover:border-[#2FB3B5]/60 rounded-2xl px-5 py-5 sm:px-6 sm:py-6 flex flex-col items-center lg:items-start text-center lg:text-right"
             >
               <div className="w-10 h-10 rounded-xl bg-[#E6F6F5] dark:bg-[#163438] text-[#168A8B] dark:text-[#2FB3B5] flex items-center justify-center mb-3.5">
                 <MetricIcon icon={item.icon} />
               </div>
-              <p className="text-xl sm:text-[24px] font-bold text-[#132629] dark:text-[#EAF4F3] tabular-nums leading-tight">
-                {item.value}
+              <p className="text-xl sm:text-[25px] font-bold text-[#132629] dark:text-[#EAF4F3] tabular-nums leading-tight">
+                <CountUpMetric value={item.value} />
               </p>
               <p className="text-sm text-[#586E71] dark:text-[#8FB0B2] mt-1">{item.label}</p>
             </div>
