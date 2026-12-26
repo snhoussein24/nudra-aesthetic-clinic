@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Activity,
@@ -6,13 +5,7 @@ import {
   Clock,
   MapPin,
   MessageCircle,
-  Pause,
-  Play,
-  ShieldCheck,
-  Stethoscope,
   Users,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import {
   CLINIC_INFO,
@@ -42,30 +35,6 @@ function MetricIcon({ icon }: { icon: MetricIconKey }) {
 }
 
 export function Hero({ onBookClick }: HeroProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-
-  const togglePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().catch(() => {});
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !video.muted;
-    video.muted = nextMuted;
-    setIsMuted(nextMuted);
-  };
-
   const whatsappUrl = buildWhatsAppUrl(
     'السلام عليكم، أرغب في الاستفسار عن خدمات عيادة نُضرة للتجميل والجلدية وتجميل الأسنان ومواعيد الحجز المتاحة.'
   );
@@ -185,88 +154,19 @@ export function Hero({ onBookClick }: HeroProps) {
               <div className="absolute inset-x-10 bottom-4 top-8 rounded-full bg-[#168A8B]/14 dark:bg-[#2FB3B5]/16 blur-3xl" />
             </div>
 
-            {/* Clean unobstructed 16:9 video canvas */}
+            {/* Clean unobstructed 16:9 video canvas — autoplay, loop, muted, non-interactive */}
             <div className="card-elevated relative z-10 aspect-video w-full rounded-[24px] overflow-hidden border border-[#C6E1E0] dark:border-[#1E3A3F] bg-[#E3F3F2] dark:bg-[#0F2023]">
               <video
-                ref={videoRef}
                 src={CLINIC_INFO.heroVideo}
                 autoPlay
                 loop
                 muted
                 playsInline
                 preload="auto"
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
                 aria-label="فيديو تعريفي بعيادة نُضرة للتجميل والجلدية وتجميل الأسنان"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover pointer-events-none select-none"
               />
-
-              {/* Subtle minimal floating playback controls tucked in bottom-left corner */}
-              <div className="absolute bottom-3.5 left-3.5 z-20 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  aria-label={isPlaying ? 'إيقاف الفيديو مؤقتاً' : 'تشغيل الفيديو'}
-                  title={isPlaying ? 'إيقاف مؤقت' : 'تشغيل'}
-                  className="w-9 h-9 rounded-xl bg-[#071D20]/60 hover:bg-[#071D20]/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  {isPlaying ? (
-                    <Pause className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  ) : (
-                    <Play className="h-4 w-4 mr-0.5" strokeWidth={2} aria-hidden="true" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  aria-label={isMuted ? 'تشغيل صوت الفيديو' : 'كتم صوت الفيديو'}
-                  title={isMuted ? 'تشغيل الصوت' : 'كتم الصوت'}
-                  className="w-9 h-9 rounded-xl bg-[#071D20]/60 hover:bg-[#071D20]/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  {isMuted ? (
-                    <VolumeX className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  ) : (
-                    <Volume2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  )}
-                </button>
-              </div>
             </div>
-
-            {/* Clean trust badges positioned below the video so 100% of the frame stays visible */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.35, ease: EASE_SETTLE }}
-              className="relative z-10 mt-4 grid grid-cols-2 gap-3 sm:gap-4"
-            >
-              <div className="card-elevated flex items-center gap-3 bg-white/95 dark:bg-[#0F2023]/95 border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-4 py-3">
-                <div className="w-10 h-10 rounded-xl bg-[#E3F3F2] dark:bg-[#173539] text-[#168A8B] dark:text-[#2FB3B5] flex items-center justify-center shrink-0">
-                  <Stethoscope className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
-                </div>
-                <div className="text-right min-w-0">
-                  <p className="text-[13.5px] font-bold text-[#132629] dark:text-[#EAF4F3] leading-tight truncate">
-                    أطباء استشاريون
-                  </p>
-                  <p className="text-[12px] text-[#586E71] dark:text-[#8FB0B2] mt-0.5 truncate">
-                    بإشراف مباشر لكل خطة
-                  </p>
-                </div>
-              </div>
-
-              <div className="card-elevated flex items-center gap-3 bg-white/95 dark:bg-[#0F2023]/95 border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-4 py-3">
-                <div className="w-10 h-10 rounded-xl bg-[#EBF3FD] dark:bg-[#162C3D] text-[#3B77C4] dark:text-[#6FA8EC] flex items-center justify-center shrink-0">
-                  <ShieldCheck className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
-                </div>
-                <div className="text-right min-w-0">
-                  <p className="text-[13.5px] font-bold text-[#132629] dark:text-[#EAF4F3] leading-tight truncate">
-                    أجهزة طبية معتمدة
-                  </p>
-                  <p className="text-[12px] text-[#586E71] dark:text-[#8FB0B2] mt-0.5 truncate">
-                    تقنيات حديثة وآمنة
-                  </p>
-                </div>
-              </div>
-            </motion.div>
           </motion.div>
         </div>
 
