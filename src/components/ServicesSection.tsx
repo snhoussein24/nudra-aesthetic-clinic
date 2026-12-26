@@ -23,6 +23,8 @@ const CATEGORY_STYLE: Record<
     tileBg: string;
     iconColor: string;
     textAccent: string;
+    chipIcon: string;
+    chipBorder: string;
     icon: ReactNode;
   }
 > = {
@@ -30,30 +32,40 @@ const CATEGORY_STYLE: Record<
     tileBg: 'bg-[#CCF2F0] dark:bg-[#0E4A4D] ring-1 ring-[#14B8A6]/30 dark:ring-[#2DD4BF]/35',
     iconColor: 'text-[#0D9488] dark:text-[#2DD4BF]',
     textAccent: 'text-[#0D9488] dark:text-[#2DD4BF]',
+    chipIcon: 'bg-[#0D9488]/30 text-[#2DD4BF] ring-1 ring-[#2DD4BF]/45',
+    chipBorder: 'border-[#2DD4BF]/45',
     icon: <Stethoscope className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
   الليزر: {
     tileBg: 'bg-[#ECE5FF] dark:bg-[#2F1F56] ring-1 ring-[#8B5CF6]/30 dark:ring-[#A78BFA]/35',
     iconColor: 'text-[#7C3AED] dark:text-[#C4B5FD]',
     textAccent: 'text-[#7C3AED] dark:text-[#C4B5FD]',
+    chipIcon: 'bg-[#7C3AED]/30 text-[#C4B5FD] ring-1 ring-[#A78BFA]/45',
+    chipBorder: 'border-[#A78BFA]/45',
     icon: <Zap className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
   'التجميل غير الجراحي': {
     tileBg: 'bg-[#FFEDD5] dark:bg-[#4A2B0D] ring-1 ring-[#F97316]/30 dark:ring-[#FB923C]/35',
     iconColor: 'text-[#EA580C] dark:text-[#FDBA74]',
     textAccent: 'text-[#EA580C] dark:text-[#FDBA74]',
+    chipIcon: 'bg-[#EA580C]/30 text-[#FDBA74] ring-1 ring-[#FB923C]/45',
+    chipBorder: 'border-[#FB923C]/45',
     icon: <Sparkles className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
   'العناية بالبشرة': {
     tileBg: 'bg-[#DBEAFE] dark:bg-[#17335D] ring-1 ring-[#3B82F6]/30 dark:ring-[#60A5FA]/35',
     iconColor: 'text-[#2563EB] dark:text-[#93C5FD]',
     textAccent: 'text-[#2563EB] dark:text-[#93C5FD]',
+    chipIcon: 'bg-[#2563EB]/30 text-[#93C5FD] ring-1 ring-[#60A5FA]/45',
+    chipBorder: 'border-[#60A5FA]/45',
     icon: <Droplets className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
   'طب وتجميل الأسنان': {
     tileBg: 'bg-[#CFFAFE] dark:bg-[#0E3F52] ring-1 ring-[#06B6D4]/30 dark:ring-[#22D3EE]/35',
     iconColor: 'text-[#0891B2] dark:text-[#67E8F9]',
     textAccent: 'text-[#0891B2] dark:text-[#67E8F9]',
+    chipIcon: 'bg-[#0891B2]/30 text-[#67E8F9] ring-1 ring-[#22D3EE]/45',
+    chipBorder: 'border-[#22D3EE]/45',
     icon: <Smile className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
 };
@@ -194,11 +206,13 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#071D20]/82 via-[#0B2D31]/38 via-45% to-transparent dark:from-[#040C0E]/86 dark:via-[#071a1d]/44 dark:via-45% to-transparent transition-all duration-300 group-hover:from-[#071D20]/74 group-hover:via-[#0B2D31]/26 dark:group-hover:from-[#040C0E]/78 dark:group-hover:via-[#071a1d]/32" />
                   </div>
 
-                  {/* Top subtle category indicator with frosted pill so top of photo stays un-darkened */}
+                  {/* Top subtle category indicator matching vivid category tile colors */}
                   <div className="relative z-10 p-5 sm:p-6 pb-0 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-xl bg-[#071D20]/45 backdrop-blur-md border border-white/20 px-2.5 py-1 text-[12.5px] font-semibold text-white">
+                    <span
+                      className={`inline-flex items-center gap-2 rounded-xl bg-[#071D20]/60 backdrop-blur-md border px-2.5 py-1 text-[12.5px] font-semibold text-white ${catMeta.chipBorder}`}
+                    >
                       <span
-                        className="w-5.5 h-5.5 rounded-md inline-flex items-center justify-center bg-white/15 text-white [&_svg]:h-3.5 [&_svg]:w-3.5"
+                        className={`w-6 h-6 rounded-lg inline-flex items-center justify-center [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:stroke-[2.3] ${catMeta.chipIcon}`}
                       >
                         {catMeta.icon}
                       </span>
