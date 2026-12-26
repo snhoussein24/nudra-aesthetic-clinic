@@ -66,7 +66,7 @@ export const CLINIC_INFO = {
   workingHours: 'السبت - الخميس: 10 ص - 10 م',
   fridayNote: 'الجمعة: مغلق',
   email: 'care@nudraclinic.sa',
-  heroImage: '/src/assets/images/hero_arabic_doctor_clean_1798270839969.jpg',
+  heroImage: '/src/assets/images/hero_arabic_doctor_cutout.png',
   suiteImage: '/src/assets/images/clinic_suite_experience_1798213073442.jpg',
 };
 
