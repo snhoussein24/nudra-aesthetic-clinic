@@ -8,6 +8,7 @@ import {
   type FilterTab,
   type ServiceCategory,
 } from '../data/clinicData';
+import { ImageWithFallback } from './ImageWithFallback';
 import { Reveal } from './Reveal';
 
 interface ServicesSectionProps {
@@ -170,59 +171,72 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     delay: Math.min(index * 0.03, 0.18),
                     ease: EASE_SETTLE,
                   }}
-                  className="card-elevated card-elevated-hover group bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-2xl p-6 flex flex-col justify-between"
+                  className="card-elevated card-elevated-hover group relative min-h-[295px] sm:min-h-[315px] border border-[#C8E1E0] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-2xl overflow-hidden flex flex-col justify-between bg-[#0E3538]"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-4">
+                  {/* Full-bleed background photo with subtle hover zoom */}
+                  <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+                    <ImageWithFallback
+                      src={service.image}
+                      alt={service.imageAlt}
+                      className={`w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] ${
+                        service.imageClassName ?? 'object-center'
+                      }`}
+                      fallbackTitle={service.name}
+                    />
+                    {/* Measured scrim preserving the luminous photo on top and crisp legibility below */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071D20]/94 via-[#0B2D31]/74 to-[#0E3A3E]/24 dark:from-[#040C0E]/96 dark:via-[#071A1D]/80 dark:to-[#0A2428]/35 transition-opacity duration-300 group-hover:via-[#0B2D31]/68 dark:group-hover:via-[#071A1D]/74" />
+                  </div>
+
+                  {/* Top subtle category indicator */}
+                  <div className="relative z-10 p-5 sm:p-6 pb-0 flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       <span
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${catMeta.tileBg} ${catMeta.iconColor}`}
+                        className={`w-7 h-7 rounded-lg inline-flex items-center justify-center bg-white/18 backdrop-blur-md border border-white/25 text-white [&_svg]:h-3.5 [&_svg]:w-3.5`}
                       >
                         {catMeta.icon}
                       </span>
+                      <span>{service.category}</span>
+                    </span>
+                  </div>
 
-                      <div className="flex items-center gap-2 text-[12px] text-[#586E71] dark:text-[#8FB0B2] pt-1">
-                        <span className={`font-semibold ${catMeta.textAccent}`}>
-                          {service.category}
-                        </span>
-                      </div>
-                    </div>
-
-                    <h3 className="text-lg font-bold text-[#132629] dark:text-[#EAF4F3] leading-snug mb-2 group-hover:text-[#168A8B] dark:group-hover:text-[#2FB3B5] transition-colors">
+                  {/* Foreground content anchored over dark gradient bottom */}
+                  <div className="relative z-10 p-5 sm:p-6 pt-12 flex flex-col justify-end">
+                    <h3 className="text-[18.5px] font-bold text-white leading-snug mb-2 group-hover:text-[#9EF0F0] transition-colors">
                       {service.name}
                     </h3>
 
-                    <p className="text-[14.5px] leading-[1.72] text-[#586E71] dark:text-[#8FB0B2]">
+                    <p className="text-[14px] leading-[1.7] text-white/85">
                       {service.benefit}
                     </p>
 
                     {service.note && (
-                      <p className="mt-3 text-[12.5px] font-medium text-[#168A8B] dark:text-[#2FB3B5]">
+                      <p className="mt-2.5 text-[12.5px] font-medium text-[#7CE5E6]">
                         {service.note}
                       </p>
                     )}
-                  </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#D8EAE9]/80 dark:border-[#1E3A3F] flex items-center justify-between gap-4">
-                    <span className="inline-flex items-center gap-1.5 text-[13px] text-[#586E71] dark:text-[#8FB0B2] tabular-nums whitespace-nowrap">
-                      <Clock
-                        className="h-3.5 w-3.5 text-[#168A8B] dark:text-[#2FB3B5]"
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                      />
-                      <span>{service.duration}</span>
-                    </span>
+                    <div className="mt-5 pt-4 border-t border-white/20 flex items-center justify-between gap-4">
+                      <span className="inline-flex items-center gap-1.5 text-[13px] text-white/85 tabular-nums whitespace-nowrap">
+                        <Clock
+                          className="h-3.5 w-3.5 text-[#7CE5E6]"
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                        <span>{service.duration}</span>
+                      </span>
 
-                    <button
-                      type="button"
-                      onClick={() => onSelectService(service)}
-                      className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#168A8B] dark:text-[#2FB3B5] hover:text-[#0E4D51] dark:hover:text-[#EAF4F3] transition-colors duration-200 whitespace-nowrap cursor-pointer"
-                    >
-                      <span>احجز هذه الخدمة</span>
-                      <ArrowLeft
-                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => onSelectService(service)}
+                        className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#8EECEC] hover:text-white transition-colors duration-200 whitespace-nowrap cursor-pointer"
+                      >
+                        <span>احجز هذه الخدمة</span>
+                        <ArrowLeft
+                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
                   </div>
                 </motion.article>
               );

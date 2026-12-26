@@ -17,6 +17,9 @@ export interface ClinicService {
   benefit: string;
   duration: string;
   note?: string;
+  image: string;
+  imageAlt: string;
+  imageClassName?: string;
 }
 
 export interface DoctorProfile {
@@ -121,6 +124,8 @@ export const SERVICES: ClinicService[] = [
     benefit: 'تقييم طبي دقيق لمشكلات البشرة والشعر باستخدام التصوير التشخيصي الحديث.',
     duration: '30 دقيقة',
     note: 'يشمل خطة علاجية مكتوبة',
+    image: '/src/assets/images/svc_skin_analysis_1798279226974.jpg',
+    imageAlt: 'أجهزة فحص وتشخيص البشرة الحديثة على مكتب استشارة جلدية هادئ',
   },
   {
     id: 'derm-pigmentation',
@@ -128,6 +133,8 @@ export const SERVICES: ClinicService[] = [
     category: 'الجلدية',
     benefit: 'بروتوكولات طبية متدرجة لتوحيد لون البشرة وتخفيف آثار الشمس بأمان.',
     duration: '40 دقيقة',
+    image: '/src/assets/images/svc_pigmentation_serum_1798279229218.jpg',
+    imageAlt: 'سيرومات طبية مخصصة لعلاج التصبغات وتوحيد لون البشرة على سطح رخامي',
   },
   {
     id: 'derm-acne-scars',
@@ -135,6 +142,9 @@ export const SERVICES: ClinicService[] = [
     category: 'الجلدية',
     benefit: 'خطة مخصصة لتحسين ملمس البشرة وتحفيز التجدد الطبيعي للطبقات العميقة.',
     duration: '45 دقيقة',
+    image: '/src/assets/images/clinic_suite_experience_1798213073442.jpg',
+    imageAlt: 'غرفة علاج جلدية متقدمة مخصصة لبرامج تجديد البشرة وعلاج الندبات',
+    imageClassName: 'object-left',
   },
   {
     id: 'laser-hair-removal',
@@ -143,6 +153,8 @@ export const SERVICES: ClinicService[] = [
     benefit: 'أجهزة مزدوجة الطول الموجي مناسبة لمختلف درجات البشرة مع تبريد مريح.',
     duration: '30 دقيقة',
     note: 'تقييم قبل أول جلسة',
+    image: '/src/assets/images/svc_laser_handpiece_1798279229908.jpg',
+    imageAlt: 'مقبض ليزر طبي حديث برأس تبريد ياقوتي مريح للبشرة',
   },
   {
     id: 'laser-carbon',
@@ -150,6 +162,8 @@ export const SERVICES: ClinicService[] = [
     category: 'الليزر',
     benefit: 'ينعش مظهر المسام ويمنح البشرة صفاءً متجانساً دون فترة تعافي طويلة.',
     duration: '25 دقيقة',
+    image: '/src/assets/images/svc_carbon_laser_1798279229781.jpg',
+    imageAlt: 'جهاز ليزر لتجديد البشرة بضوء أزرق هادئ داخل جناح طبي فاخر',
   },
   {
     id: 'laser-fractional',
@@ -157,6 +171,9 @@ export const SERVICES: ClinicService[] = [
     category: 'الليزر',
     benefit: 'تحسين نعومة البشرة وتقليل الخطوط الدقيقة وفق ضبط يناسب نوع جلدك.',
     duration: '45 دقيقة',
+    image: '/src/assets/images/svc_laser_handpiece_1798279229908.jpg',
+    imageAlt: 'عدسة جهاز الليزر الطبي الدقيقة المستخدمة في تجديد نسيج البشرة',
+    imageClassName: 'object-right scale-110',
   },
   {
     id: 'aes-fillers',
@@ -165,6 +182,8 @@ export const SERVICES: ClinicService[] = [
     benefit: 'إبراز الملامح الطبيعية وتعويض الحجم بلطف وبنتائج غير مبالغ فيها.',
     duration: '35 دقيقة',
     note: 'بإشراف طبيب استشاري',
+    image: '/src/assets/images/svc_aesthetic_vials_1798279230144.jpg',
+    imageAlt: 'أمبولات تجميلية معقمة مرتبة بعناية على صينية طبية بيضاء',
   },
   {
     id: 'aes-botox',
@@ -172,6 +191,9 @@ export const SERVICES: ClinicService[] = [
     category: 'التجميل غير الجراحي',
     benefit: 'مظهر أكثر راحة وحيوية للجبهة ومحيط العين مع الحفاظ على تعابير الوجه.',
     duration: '20 دقيقة',
+    image: '/src/assets/images/svc_aesthetic_vials_1798279230144.jpg',
+    imageAlt: 'مستحضرات الحقن التجميلي المعتمدة داخل بيئة عيادة معقمة',
+    imageClassName: 'object-left scale-110',
   },
   {
     id: 'aes-skin-boosters',
@@ -179,6 +201,9 @@ export const SERVICES: ClinicService[] = [
     category: 'التجميل غير الجراحي',
     benefit: 'ترطيب عميق ومرونة ملحوظة للبشرة المرهقة بجرعات دقيقة وآمنة.',
     duration: '30 دقيقة',
+    image: '/src/assets/images/svc_pigmentation_serum_1798279229218.jpg',
+    imageAlt: 'قطرات نضارة وترطيب عميق صافية لتحفيز الكولاجين في البشرة',
+    imageClassName: 'object-right scale-110',
   },
   {
     id: 'care-hydrafacial',
@@ -186,6 +211,8 @@ export const SERVICES: ClinicService[] = [
     category: 'العناية بالبشرة',
     benefit: 'تنقية لطيفة للمسام وتغذية البشرة بسيرومات طبية مرطبة ومهدئة.',
     duration: '45 دقيقة',
+    image: '/src/assets/images/svc_hydrafacial_glow_1798279228419.jpg',
+    imageAlt: 'مستلزمات الهيدرافيشل الطبي مع وعاء ماء نقي ومناشف قطنية فاخرة',
   },
   {
     id: 'care-cold-peel',
@@ -193,6 +220,9 @@ export const SERVICES: ClinicService[] = [
     category: 'العناية بالبشرة',
     benefit: 'تجديد هادئ لسطح البشرة مناسب للأجواء الحارة والبشرات الحساسة.',
     duration: '30 دقيقة',
+    image: '/src/assets/images/svc_hydrafacial_glow_1798279228419.jpg',
+    imageAlt: 'عبوة محلول بارد مرطب لتجديد البشرة الحساسة بلطف',
+    imageClassName: 'object-left scale-110',
   },
   {
     id: 'care-mesotherapy',
@@ -200,6 +230,9 @@ export const SERVICES: ClinicService[] = [
     category: 'العناية بالبشرة',
     benefit: 'تزويد الفروة أو البشرة بمركبات فيتامينية مختارة لدعم الحيوية والإشراق.',
     duration: '35 دقيقة',
+    image: '/src/assets/images/svc_skin_analysis_1798279226974.jpg',
+    imageAlt: 'جلسة تقييم وعناية طبية متكاملة لدعم حيوية البشرة والشعر',
+    imageClassName: 'object-right scale-110',
   },
 ];
 
