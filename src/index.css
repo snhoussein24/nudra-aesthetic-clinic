@@ -2,21 +2,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-teal-primary: #ff0000;
-  --color-teal-hover: #ff0000;
-  --color-teal-deep: #ff0000;
-  --color-teal-bright: #ff0000;
-  --color-mint-canvas: #ff0000;
-  --color-mint-soft: #ff0000;
-  --color-mint-border: #ff0000;
-  --color-ink-teal: #ff0000;
-  --color-muted-teal: #ff0000;
-  --color-dark-canvas: #ff0000;
-  --color-dark-surface: #ff0000;
-  --color-dark-elevated: #ff0000;
-  --color-dark-border: #ff0000;
-  --color-dark-ink: #ff0000;
-  --color-dark-muted: #ff0000;
+  --color-teal-primary: #168a8b;
+  --color-teal-hover: #117172;
+  --color-teal-deep: #0e4d51;
+  --color-teal-bright: #2fb3b5;
+  --color-mint-canvas: #f2f9f8;
+  --color-mint-soft: #e3f3f2;
+  --color-mint-border: #d8eae9;
+  --color-ink-teal: #132629;
+  --color-muted-teal: #586e71;
+  --color-dark-canvas: #091517;
+  --color-dark-surface: #0f2023;
+  --color-dark-elevated: #142a2e;
+  --color-dark-border: #1e3a3f;
+  --color-dark-ink: #eaf4f3;
+  --color-dark-muted: #8fb0b2;
   --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
   --font-serif-latin: "Cormorant Garamond", Georgia, serif;
 }
@@ -32,12 +32,12 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #ff0000;
+    outline: 2px solid #168a8b;
     outline-offset: 2px;
   }
 
   .dark *:focus-visible {
-    outline-color: #ff0000;
+    outline-color: #2fb3b5;
   }
 
   h1,
@@ -75,7 +75,7 @@
 }
 
 .dark .surface-wave-bg {
-  background-color: #ff0000;
+  background-color: #091517;
   background-image:
     radial-gradient(ellipse 65% 55% at 88% 12%, rgba(22, 138, 139, 0.2) 0%, rgba(22, 138, 139, 0) 68%),
     radial-gradient(ellipse 60% 50% at 12% 82%, rgba(47, 179, 181, 0.14) 0%, rgba(47, 179, 181, 0) 65%),
