@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Activity,
@@ -5,9 +6,13 @@ import {
   Clock,
   MapPin,
   MessageCircle,
+  Pause,
+  Play,
   ShieldCheck,
   Stethoscope,
   Users,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import {
   CLINIC_INFO,
@@ -15,7 +20,6 @@ import {
   buildWhatsAppUrl,
   type MetricIconKey,
 } from '../data/clinicData';
-import { ImageWithFallback } from './ImageWithFallback';
 import { CountUpMetric } from './CountUpMetric';
 
 interface HeroProps {
@@ -38,6 +42,30 @@ function MetricIcon({ icon }: { icon: MetricIconKey }) {
 }
 
 export function Hero({ onBookClick }: HeroProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+  };
+
   const whatsappUrl = buildWhatsAppUrl(
     'السلام عليكم، أرغب في الاستفسار عن خدمات عيادة نُضرة للتجميل والجلدية وتجميل الأسنان ومواعيد الحجز المتاحة.'
   );
@@ -62,10 +90,10 @@ export function Hero({ onBookClick }: HeroProps) {
       </svg>
 
       <div className="relative max-w-[1200px] mx-auto px-5 sm:px-8">
-        {/* Stacked (image above text) on mobile/tablet, side-by-side split on laptop/desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
-          {/* TEXT COLUMN: Below doctor on mobile (order-2), start/right side on laptop RTL (lg:order-1) */}
-          <div className="order-2 lg:order-1 lg:col-span-6 flex flex-col justify-center text-center lg:text-right">
+        {/* Stacked (video above text) on mobile/tablet, side-by-side split on laptop/desktop */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-10 items-center">
+          {/* TEXT COLUMN: Below video on mobile (order-2), start/right side on laptop RTL (lg:order-1) */}
+          <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-center text-center lg:text-right">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -106,7 +134,7 @@ export function Hero({ onBookClick }: HeroProps) {
               <button
                 type="button"
                 onClick={onBookClick}
-                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-7 py-3 text-[15px] font-semibold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors duration-200 whitespace-nowrap cursor-pointer shadow-[0_10px_24px_rgba(22, 138, 139,0.22)] dark:shadow-none"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-7 py-3 text-[15px] font-semibold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors duration-200 whitespace-nowrap cursor-pointer shadow-[0_10px_24px_rgba(22,138,139,0.22)] dark:shadow-none"
               >
                 <span>احجز موعدك الآن</span>
                 <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -140,144 +168,103 @@ export function Hero({ onBookClick }: HeroProps) {
             </motion.p>
           </div>
 
-          {/* FRAMELESS CUTOUT DOCTOR STAGE: Above text on mobile (order-1), left on laptop RTL (lg:order-2) */}
+          {/* PROMOTIONAL VIDEO STAGE: Above text on mobile (order-1), left on laptop RTL (lg:order-2) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08, ease: EASE_SETTLE }}
-            className="order-1 lg:order-2 lg:col-span-6 relative flex items-end justify-center pt-4 lg:pt-2 min-h-[320px] sm:min-h-[400px] lg:min-h-[490px]"
+            className="order-1 lg:order-2 lg:col-span-7 relative"
           >
-            {/* Reference-style open organic graphic composition — zero rectangular frame or box */}
+            {/* Subtle decorative dot-matrix & soft ambient halo peeking behind the video */}
             <div
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              className="pointer-events-none absolute -inset-3 sm:-inset-5"
               aria-hidden="true"
             >
-              {/* Soft mint/teal gradient orb behind the doctor (right side) */}
-              <div className="absolute right-[10%] sm:right-[14%] top-[10%] w-[210px] h-[210px] sm:w-[270px] sm:h-[270px] lg:w-[300px] lg:h-[300px] rounded-full bg-gradient-to-br from-[#8AD4D1]/55 via-[#BFE9E7]/40 to-transparent dark:from-[#2FB3B5]/26 dark:via-[#168A8B]/14 dark:to-transparent" />
-
-              {/* Signature DocConnect organic teal curved blob behind left shoulder */}
-              <div className="absolute left-[10%] sm:left-[15%] bottom-[12%] w-[180px] h-[210px] sm:w-[235px] sm:h-[265px] lg:w-[260px] lg:h-[290px] rounded-[58%_42%_48%_52%/42%_54%_46%_58%] bg-gradient-to-tr from-[#168A8B] via-[#1B999A] to-[#4AC2C0] opacity-85 dark:from-[#168A8B]/80 dark:via-[#1FA3A5]/65 dark:to-[#2FB3B5]/45 rotate-[-10deg]" />
-
-              {/* Crisp beauty-medical vector graphics floating cleanly in open air */}
-              <svg
-                viewBox="0 0 560 490"
-                fill="none"
-                className="absolute inset-0 w-full h-full max-w-[560px] mx-auto"
-              >
-                {/* Delicate dashed orbital beauty ring */}
-                <circle
-                  cx="280"
-                  cy="265"
-                  r="182"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeDasharray="6 8"
-                  className="text-[#168A8B]/30 dark:text-[#2FB3B5]/30"
-                />
-
-                {/* Minimal white/teal ECG pulse wave over the right translucent orb */}
-                <path
-                  d="M368 188 H402 L412 168 L423 208 L436 150 L448 198 L458 182 L470 188 H514"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-[#168A8B]/70 dark:text-[#6CE0E2]/75"
-                />
-
-                {/* Subtle molecular hydration hexagons (beauty-science motif) */}
-                <g
-                  transform="translate(22, 108)"
-                  opacity="0.52"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  className="text-[#168A8B] dark:text-[#2FB3B5]"
-                >
-                  <polygon points="30,18 52,5 74,18 74,44 52,57 30,44" />
-                  <polygon points="74,44 96,31 118,44 118,70 96,83 74,70" />
-                  <circle cx="52" cy="5" r="2.8" fill="currentColor" />
-                  <circle cx="118" cy="44" r="2.8" fill="currentColor" />
-                </g>
-
-                {/* Floating botanical lotus radiance outline on right bottom */}
-                <g
-                  transform="translate(448, 250)"
-                  opacity="0.55"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-[#168A8B] dark:text-[#2FB3B5]"
-                >
-                  <path d="M22 0C22 0 10 15 10 26C10 33 15 38 22 41C29 38 34 33 34 26C34 15 22 0 22 0Z" />
-                  <path d="M22 40C13 37 6 30 6 19C14 20 19 26 22 35" />
-                  <path d="M22 40C31 37 38 30 38 19C30 20 25 26 22 35" />
-                </g>
-
-                {/* Playful minimal floating teal accent dots matching DocConnect hero */}
-                <circle cx="420" cy="74" r="7" className="fill-[#2FB3B5]/85 dark:fill-[#2FB3B5]/70" />
-                <circle cx="136" cy="410" r="6" className="fill-[#168A8B]/80 dark:fill-[#2FB3B5]/65" />
-                <circle cx="486" cy="148" r="4" className="fill-[#168A8B]/45 dark:fill-[#2FB3B5]/50" />
-
-                {/* Subtle four-point radiance sparkles */}
-                <path
-                  d="M112 212 L115 221 L124 224 L115 227 L112 236 L109 227 L100 224 L109 221 Z"
-                  className="fill-[#168A8B]/50 dark:fill-[#6CE0E2]/55"
-                />
-              </svg>
-
-              {/* Floating clean dot-matrix pattern */}
-              <div className="pattern-dots absolute top-[10%] left-[12%] sm:left-[15%] w-20 h-16 opacity-80" />
-              <div className="pattern-dots absolute bottom-[12%] right-[10%] sm:right-[14%] w-16 h-14 opacity-60 hidden sm:block" />
+              <div className="pattern-dots absolute top-0 left-2 sm:left-0 w-24 h-20 opacity-70" />
+              <div className="pattern-dots absolute bottom-8 right-0 w-20 h-20 opacity-60 hidden sm:block" />
+              <div className="absolute inset-x-10 bottom-4 top-8 rounded-full bg-[#168A8B]/14 dark:bg-[#2FB3B5]/16 blur-3xl" />
             </div>
 
-            {/* True transparent PNG cutout smiling Arab doctor — ZERO frame, ZERO box */}
-            <div className="relative z-10 w-[265px] sm:w-[325px] lg:w-[365px] select-none flex items-end justify-center">
-              <ImageWithFallback
-                src={CLINIC_INFO.heroImage}
-                alt="طبيب استشاري عربي مبتسم في عيادة نُضرة للتجميل والجلدية"
-                className="w-full h-auto object-contain drop-shadow-[0_18px_32px_rgba(14, 77, 81,0.14)] dark:drop-shadow-[0_22px_38px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)]"
-                fallbackTitle="عيادة نُضرة للتجميل والجلدية"
-                loading="eager"
+            {/* Clean unobstructed 16:9 video canvas */}
+            <div className="card-elevated relative z-10 aspect-video w-full rounded-[24px] overflow-hidden border border-[#C6E1E0] dark:border-[#1E3A3F] bg-[#E3F3F2] dark:bg-[#0F2023]">
+              <video
+                ref={videoRef}
+                src={CLINIC_INFO.heroVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                aria-label="فيديو تعريفي بعيادة نُضرة للتجميل والجلدية وتجميل الأسنان"
+                className="w-full h-full object-cover"
               />
+
+              {/* Subtle minimal floating playback controls tucked in bottom-left corner */}
+              <div className="absolute bottom-3.5 left-3.5 z-20 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={togglePlay}
+                  aria-label={isPlaying ? 'إيقاف الفيديو مؤقتاً' : 'تشغيل الفيديو'}
+                  title={isPlaying ? 'إيقاف مؤقت' : 'تشغيل'}
+                  className="w-9 h-9 rounded-xl bg-[#071D20]/60 hover:bg-[#071D20]/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  {isPlaying ? (
+                    <Pause className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  ) : (
+                    <Play className="h-4 w-4 mr-0.5" strokeWidth={2} aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={isMuted ? 'تشغيل صوت الفيديو' : 'كتم صوت الفيديو'}
+                  title={isMuted ? 'تشغيل الصوت' : 'كتم الصوت'}
+                  className="w-9 h-9 rounded-xl bg-[#071D20]/60 hover:bg-[#071D20]/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  {isMuted ? (
+                    <VolumeX className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  ) : (
+                    <Volume2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
 
-            {/* Floating trust cards seated gracefully outside the portrait silhouette */}
+            {/* Clean trust badges positioned below the video so 100% of the frame stays visible */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.35, ease: EASE_SETTLE }}
-              className="hidden sm:flex z-20 items-center gap-3 absolute top-[16%] right-0 lg:-right-2 bg-white/95 dark:bg-[#0F2023]/95 backdrop-blur-sm border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-4 py-3 shadow-[0_10px_28px_rgba(14, 77, 81,0.1)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+              className="relative z-10 mt-4 grid grid-cols-2 gap-3 sm:gap-4"
             >
-              <div className="w-10 h-10 rounded-xl bg-[#E3F3F2] dark:bg-[#173539] text-[#168A8B] dark:text-[#2FB3B5] flex items-center justify-center shrink-0">
-                <Stethoscope className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+              <div className="card-elevated flex items-center gap-3 bg-white/95 dark:bg-[#0F2023]/95 border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-4 py-3">
+                <div className="w-10 h-10 rounded-xl bg-[#E3F3F2] dark:bg-[#173539] text-[#168A8B] dark:text-[#2FB3B5] flex items-center justify-center shrink-0">
+                  <Stethoscope className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+                </div>
+                <div className="text-right min-w-0">
+                  <p className="text-[13.5px] font-bold text-[#132629] dark:text-[#EAF4F3] leading-tight truncate">
+                    أطباء استشاريون
+                  </p>
+                  <p className="text-[12px] text-[#586E71] dark:text-[#8FB0B2] mt-0.5 truncate">
+                    بإشراف مباشر لكل خطة
+                  </p>
+                </div>
               </div>
-              <div className="text-right">
-                <p className="text-[13.5px] font-bold text-[#132629] dark:text-[#EAF4F3] leading-tight">
-                  أطباء استشاريون
-                </p>
-                <p className="text-[12px] text-[#586E71] dark:text-[#8FB0B2] mt-0.5">
-                  بإشراف مباشر لكل خطة
-                </p>
-              </div>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.45, ease: EASE_SETTLE }}
-              className="hidden sm:flex z-20 items-center gap-3 absolute bottom-[10%] left-0 lg:-left-2 bg-white/95 dark:bg-[#0F2023]/95 backdrop-blur-sm border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-4 py-3 shadow-[0_10px_28px_rgba(14, 77, 81,0.1)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#EBF3FD] dark:bg-[#162C3D] text-[#3B77C4] dark:text-[#6FA8EC] flex items-center justify-center shrink-0">
-                <ShieldCheck className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
-              </div>
-              <div className="text-right">
-                <p className="text-[13.5px] font-bold text-[#132629] dark:text-[#EAF4F3] leading-tight">
-                  أجهزة طبية معتمدة
-                </p>
-                <p className="text-[12px] text-[#586E71] dark:text-[#8FB0B2] mt-0.5">
-                  تقنيات حديثة وآمنة
-                </p>
+              <div className="card-elevated flex items-center gap-3 bg-white/95 dark:bg-[#0F2023]/95 border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-2xl px-4 py-3">
+                <div className="w-10 h-10 rounded-xl bg-[#EBF3FD] dark:bg-[#162C3D] text-[#3B77C4] dark:text-[#6FA8EC] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+                </div>
+                <div className="text-right min-w-0">
+                  <p className="text-[13.5px] font-bold text-[#132629] dark:text-[#EAF4F3] leading-tight truncate">
+                    أجهزة طبية معتمدة
+                  </p>
+                  <p className="text-[12px] text-[#586E71] dark:text-[#8FB0B2] mt-0.5 truncate">
+                    تقنيات حديثة وآمنة
+                  </p>
+                </div>
               </div>
             </motion.div>
           </motion.div>

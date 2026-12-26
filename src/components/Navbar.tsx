@@ -98,7 +98,7 @@ export function Navbar({ onBookClick, theme, onToggleTheme }: NavbarProps) {
             <button
               type="button"
               onClick={handleNavBook}
-              className="hidden md:inline-flex items-center justify-center rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-5 py-2.5 text-sm font-semibold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_6px_18px_rgba(22, 138, 139,0.2)] dark:shadow-none"
+              className="hidden md:inline-flex items-center justify-center rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-5 py-2.5 text-sm font-semibold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_6px_18px_rgba(22,138,139,0.2)] dark:shadow-none"
             >
               احجز استشارتك
             </button>
