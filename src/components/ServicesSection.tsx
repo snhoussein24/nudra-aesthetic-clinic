@@ -27,33 +27,33 @@ const CATEGORY_STYLE: Record<
   }
 > = {
   الجلدية: {
-    tileBg: 'bg-[#E6F6F5] dark:bg-[#143235]',
-    iconColor: 'text-[#168A8B] dark:text-[#2FB3B5]',
-    textAccent: 'text-[#168A8B] dark:text-[#2FB3B5]',
+    tileBg: 'bg-[#CCF2F0] dark:bg-[#0E4A4D] ring-1 ring-[#14B8A6]/30 dark:ring-[#2DD4BF]/35',
+    iconColor: 'text-[#0D9488] dark:text-[#2DD4BF]',
+    textAccent: 'text-[#0D9488] dark:text-[#2DD4BF]',
     icon: <Stethoscope className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
   الليزر: {
-    tileBg: 'bg-[#F2EEFA] dark:bg-[#272039]',
-    iconColor: 'text-[#7C5CBF] dark:text-[#B39AE8]',
-    textAccent: 'text-[#6C4EAD] dark:text-[#B39AE8]',
+    tileBg: 'bg-[#ECE5FF] dark:bg-[#2F1F56] ring-1 ring-[#8B5CF6]/30 dark:ring-[#A78BFA]/35',
+    iconColor: 'text-[#7C3AED] dark:text-[#C4B5FD]',
+    textAccent: 'text-[#7C3AED] dark:text-[#C4B5FD]',
     icon: <Zap className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
   'التجميل غير الجراحي': {
-    tileBg: 'bg-[#FDF3E7] dark:bg-[#332618]',
-    iconColor: 'text-[#C97E2C] dark:text-[#E5A960]',
-    textAccent: 'text-[#AE6A20] dark:text-[#E5A960]',
+    tileBg: 'bg-[#FFEDD5] dark:bg-[#4A2B0D] ring-1 ring-[#F97316]/30 dark:ring-[#FB923C]/35',
+    iconColor: 'text-[#EA580C] dark:text-[#FDBA74]',
+    textAccent: 'text-[#EA580C] dark:text-[#FDBA74]',
     icon: <Sparkles className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
   'العناية بالبشرة': {
-    tileBg: 'bg-[#EBF3FD] dark:bg-[#18293D]',
-    iconColor: 'text-[#3B77C4] dark:text-[#74A9EC]',
-    textAccent: 'text-[#2E64AA] dark:text-[#74A9EC]',
+    tileBg: 'bg-[#DBEAFE] dark:bg-[#17335D] ring-1 ring-[#3B82F6]/30 dark:ring-[#60A5FA]/35',
+    iconColor: 'text-[#2563EB] dark:text-[#93C5FD]',
+    textAccent: 'text-[#2563EB] dark:text-[#93C5FD]',
     icon: <Droplets className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
   'طب وتجميل الأسنان': {
-    tileBg: 'bg-[#E4F4F7] dark:bg-[#132F36]',
-    iconColor: 'text-[#0E7490] dark:text-[#5CD0E2]',
-    textAccent: 'text-[#0E7490] dark:text-[#5CD0E2]',
+    tileBg: 'bg-[#CFFAFE] dark:bg-[#0E3F52] ring-1 ring-[#06B6D4]/30 dark:ring-[#22D3EE]/35',
+    iconColor: 'text-[#0891B2] dark:text-[#67E8F9]',
+    textAccent: 'text-[#0891B2] dark:text-[#67E8F9]',
     icon: <Smile className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
 };
@@ -112,7 +112,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 }`}
               >
                 <span
-                  className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${meta.tileBg} ${meta.iconColor}`}
+                  className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105 [&_svg]:h-8 [&_svg]:w-8 [&_svg]:stroke-[2.5] ${meta.tileBg} ${meta.iconColor}`}
                 >
                   {meta.icon}
                 </span>
@@ -178,7 +178,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     delay: Math.min(index * 0.03, 0.18),
                     ease: EASE_SETTLE,
                   }}
-                  className="card-elevated card-elevated-hover group relative min-h-[295px] sm:min-h-[315px] border border-[#C8E1E0] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-2xl overflow-hidden flex flex-col justify-between bg-[#0E3538]"
+                  className="card-elevated card-elevated-hover group relative min-h-[295px] sm:min-h-[315px] border border-[#C8E1E0] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-2xl overflow-hidden flex flex-col justify-between bg-[#0e3538]"
                 >
                   {/* Full-bleed background photo with subtle hover zoom */}
                   <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
@@ -190,15 +190,15 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                       }`}
                       fallbackTitle={service.name}
                     />
-                    {/* Measured scrim preserving the luminous photo on top and crisp legibility below */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071D20]/94 via-[#0B2D31]/74 to-[#0E3A3E]/24 dark:from-[#040C0E]/96 dark:via-[#071A1D]/80 dark:to-[#0A2428]/35 transition-opacity duration-300 group-hover:via-[#0B2D31]/68 dark:group-hover:via-[#071A1D]/74" />
+                    {/* Lighter bottom-anchored scrim so photos shine clearly across the card */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071D20]/82 via-[#0B2D31]/38 via-45% to-transparent dark:from-[#040C0E]/86 dark:via-[#071a1d]/44 dark:via-45% to-transparent transition-all duration-300 group-hover:from-[#071D20]/74 group-hover:via-[#0B2D31]/26 dark:group-hover:from-[#040C0E]/78 dark:group-hover:via-[#071a1d]/32" />
                   </div>
 
-                  {/* Top subtle category indicator */}
+                  {/* Top subtle category indicator with frosted pill so top of photo stays un-darkened */}
                   <div className="relative z-10 p-5 sm:p-6 pb-0 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                    <span className="inline-flex items-center gap-2 rounded-xl bg-[#071D20]/45 backdrop-blur-md border border-white/20 px-2.5 py-1 text-[12.5px] font-semibold text-white">
                       <span
-                        className={`w-7 h-7 rounded-lg inline-flex items-center justify-center bg-white/18 backdrop-blur-md border border-white/25 text-white [&_svg]:h-3.5 [&_svg]:w-3.5`}
+                        className="w-5.5 h-5.5 rounded-md inline-flex items-center justify-center bg-white/15 text-white [&_svg]:h-3.5 [&_svg]:w-3.5"
                       >
                         {catMeta.icon}
                       </span>
@@ -206,18 +206,18 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     </span>
                   </div>
 
-                  {/* Foreground content anchored over dark gradient bottom */}
-                  <div className="relative z-10 p-5 sm:p-6 pt-12 flex flex-col justify-end">
-                    <h3 className="text-[18.5px] font-bold text-white leading-snug mb-2 group-hover:text-[#9EF0F0] transition-colors">
+                  {/* Foreground content anchored over lighter bottom gradient */}
+                  <div className="relative z-10 p-5 sm:p-6 pt-16 flex flex-col justify-end">
+                    <h3 className="text-[18.5px] font-bold text-white leading-snug mb-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] group-hover:text-[#9EF0F0] transition-colors">
                       {service.name}
                     </h3>
 
-                    <p className="text-[14px] leading-[1.7] text-white/85">
+                    <p className="text-[14px] leading-[1.7] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       {service.benefit}
                     </p>
 
                     {service.note && (
-                      <p className="mt-2.5 text-[12.5px] font-medium text-[#7CE5E6]">
+                      <p className="mt-2.5 text-[12.5px] font-medium text-[#8CECEC] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                         {service.note}
                       </p>
                     )}
