@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-teal-primary: #2D7F09;
+  --color-teal-primary: #ff0000;
   --color-teal-hover: #117172;
   --color-teal-deep: #0e4d51;
   --color-teal-bright: #2fb3b5;
