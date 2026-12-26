@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-teal-primary: #168a8b;
+  --color-teal-hover: #117172;
+  --color-teal-deep: #0e4d51;
+  --color-teal-bright: #2fb3b5;
+  --color-mint-canvas: #f2f9f8;
+  --color-mint-soft: #e3f3f2;
+  --color-mint-border: #d8eae9;
+  --color-ink-teal: #132629;
+  --color-muted-teal: #586e71;
+  --color-dark-canvas: #091517;
+  --color-dark-surface: #0f2023;
+  --color-dark-elevated: #142a2e;
+  --color-dark-border: #1e3a3f;
+  --color-dark-ink: #eaf4f3;
+  --color-dark-muted: #8fb0b2;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-serif-latin: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #168a8b;
+    outline-offset: 2px;
+  }
+
+  .dark *:focus-visible {
+    outline-color: #2fb3b5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-latin {
+  font-family: var(--font-serif-latin);
+}
+
+/* Signature geometric dot matrix pattern inspired by reference mockup */
+.pattern-dots {
+  background-image: radial-gradient(circle, rgba(22, 138, 139, 0.28) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.dark .pattern-dots {
+  background-image: radial-gradient(circle, rgba(47, 179, 181, 0.3) 2px, transparent 2px);
+}
+
+/* Soft flowing mint/teal surface waves inspired by reference background */
+.surface-wave-bg {
+  background-color: #f2f9f8;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(169, 224, 222, 0.5) 0%, rgba(169, 224, 222, 0) 68%),
+    radial-gradient(ellipse 60% 50% at 12% 82%, rgba(191, 234, 232, 0.55) 0%, rgba(191, 234, 232, 0) 65%),
+    linear-gradient(155deg, #f5fbfb 0%, #ebf6f5 52%, #f4fbfa 100%);
+}
+
+.dark .surface-wave-bg {
+  background-color: #091517;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(22, 138, 139, 0.2) 0%, rgba(22, 138, 139, 0) 68%),
+    radial-gradient(ellipse 60% 50% at 12% 82%, rgba(47, 179, 181, 0.14) 0%, rgba(47, 179, 181, 0) 65%),
+    linear-gradient(155deg, #091517 0%, #0d1d20 52%, #081315 100%);
+}

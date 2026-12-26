@@ -1,0 +1,6 @@
+{
+  "name": "عيادة نُضرة للتجميل والجلدية | Nudra Aesthetic Clinic",
+  "description": "نموذج عرض تفاعلي فاخر لعيادة نُضرة للتجميل والجلدية والليزر في الرياض — جمال طبيعي برعاية طبية موثوقة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
