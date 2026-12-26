@@ -29,6 +29,7 @@ const CATEGORIES: ServiceCategory[] = [
   'الليزر',
   'التجميل غير الجراحي',
   'العناية بالبشرة',
+  'طب وتجميل الأسنان',
 ];
 
 const TIMES: { value: PreferredTime; hint: string }[] = [
@@ -95,10 +96,29 @@ export function BookingSection({
 
   useEffect(() => {
     if (!selectedDoctor) return;
-    if (selectedDoctor.branch.includes('حطين') && !selectedDoctor.branch.includes('العليا')) {
+    if (selectedDoctor.branch.includes('الملقا')) {
+      setBranch('الملقا');
+    } else if (selectedDoctor.branch.includes('حطين') && !selectedDoctor.branch.includes('العليا')) {
       setBranch('حطين');
     } else if (selectedDoctor.branch.includes('العليا')) {
       setBranch('العليا');
+    }
+    if (selectedDoctor.id === 'dr-tariq') {
+      setCategory('طب وتجميل الأسنان');
+      const firstDental = SERVICES.find((s) => s.category === 'طب وتجميل الأسنان');
+      if (firstDental) setServiceId(firstDental.id);
+    } else if (selectedDoctor.id === 'dr-faisal') {
+      setCategory('الليزر');
+      const firstLaser = SERVICES.find((s) => s.category === 'الليزر');
+      if (firstLaser) setServiceId(firstLaser.id);
+    } else if (selectedDoctor.id === 'dr-reem') {
+      setCategory('التجميل غير الجراحي');
+      const firstAes = SERVICES.find((s) => s.category === 'التجميل غير الجراحي');
+      if (firstAes) setServiceId(firstAes.id);
+    } else if (selectedDoctor.id === 'dr-noura') {
+      setCategory('الجلدية');
+      const firstDerm = SERVICES.find((s) => s.category === 'الجلدية');
+      if (firstDerm) setServiceId(firstDerm.id);
     }
     setJustSelectedNotice(true);
     const timer = window.setTimeout(() => setJustSelectedNotice(false), 2800);

@@ -39,7 +39,7 @@ function MetricIcon({ icon }: { icon: MetricIconKey }) {
 
 export function Hero({ onBookClick }: HeroProps) {
   const whatsappUrl = buildWhatsAppUrl(
-    'السلام عليكم، أرغب في الاستفسار عن خدمات عيادة نُضرة للتجميل والجلدية ومواعيد الحجز المتاحة.'
+    'السلام عليكم، أرغب في الاستفسار عن خدمات عيادة نُضرة للتجميل والجلدية وتجميل الأسنان ومواعيد الحجز المتاحة.'
   );
 
   return (
@@ -93,8 +93,8 @@ export function Hero({ onBookClick }: HeroProps) {
               transition={{ duration: 0.55, delay: 0.12, ease: EASE_SETTLE }}
               className="text-base sm:text-[17px] leading-[1.82] text-[#586E71] dark:text-[#8FB0B2] max-w-xl mx-auto lg:mx-0 mb-7 lg:mb-8"
             >
-              نقدم خططاً علاجية مخصصة في الجلدية والليزر والتجميل غير الجراحي، تجمع بين دقة
-              التشخيص الطبي وهدوء التجربة في بيئة تحترم خصوصيتك وراحتك.
+              نقدم خططاً علاجية مخصصة في الجلدية والليزر والتجميل غير الجراحي وطب وتجميل
+              الأسنان، تجمع بين دقة التشخيص الطبي وهدوء التجربة في بيئة تحترم خصوصيتك وراحتك.
             </motion.p>
 
             <motion.div
@@ -132,7 +132,7 @@ export function Hero({ onBookClick }: HeroProps) {
               transition={{ duration: 0.55, delay: 0.28, ease: EASE_SETTLE }}
               className="mt-7 lg:mt-8 pt-5 lg:pt-6 border-t border-[#D8EAE9] dark:border-[#1E3A3F] text-[13px] text-[#586E71] dark:text-[#8FB0B2] flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1.5"
             >
-              <span>استشارة وتقييم بشرة قبل الإجراء</span>
+              <span>استشارة طبية وتقييم قبل الإجراء</span>
               <span className="text-[#168A8B] dark:text-[#2FB3B5]" aria-hidden="true">·</span>
               <span>خصوصية تامة في غرف علاج منفصلة</span>
               <span className="text-[#168A8B] dark:text-[#2FB3B5]" aria-hidden="true">·</span>
@@ -273,10 +273,10 @@ export function Hero({ onBookClick }: HeroProps) {
               </div>
               <div className="text-right">
                 <p className="text-[13.5px] font-bold text-[#132629] dark:text-[#EAF4F3] leading-tight">
-                  أجهزة ليزر معتمدة
+                  أجهزة طبية معتمدة
                 </p>
                 <p className="text-[12px] text-[#586E71] dark:text-[#8FB0B2] mt-0.5">
-                  أنظمة تبريد مريحة وآمنة
+                  تقنيات حديثة وآمنة
                 </p>
               </div>
             </motion.div>

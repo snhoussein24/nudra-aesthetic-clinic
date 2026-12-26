@@ -29,7 +29,7 @@ export function DoctorsSection({ onConsultDoctor }: DoctorsSectionProps) {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
           {DOCTORS.map((doctor, index) => (
             <Reveal key={doctor.id} delay={index * 0.08}>
               <article className="card-elevated card-elevated-hover group h-full bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-[24px] overflow-hidden flex flex-col">
@@ -42,9 +42,9 @@ export function DoctorsSection({ onConsultDoctor }: DoctorsSectionProps) {
                   />
                 </div>
 
-                <div className="p-6 flex flex-col flex-1 justify-between">
+                <div className="p-5 flex flex-col flex-1 justify-between">
                   <div>
-                    <div className="flex items-center gap-2 text-[12px] text-[#586E71] dark:text-[#8FB0B2] mb-2">
+                    <div className="flex items-center gap-1.5 text-[11.5px] text-[#586E71] dark:text-[#8FB0B2] mb-2 flex-wrap">
                       <span className="text-[#168A8B] dark:text-[#2FB3B5] font-semibold">
                         {doctor.branch}
                       </span>
@@ -53,7 +53,7 @@ export function DoctorsSection({ onConsultDoctor }: DoctorsSectionProps) {
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <h3 className="text-xl font-bold text-[#132629] dark:text-[#EAF4F3] leading-snug">
+                      <h3 className="text-[18px] font-bold text-[#132629] dark:text-[#EAF4F3] leading-snug">
                         {doctor.name}
                       </h3>
                       <BadgeCheck

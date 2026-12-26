@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Clock, Droplets, Sparkles, Stethoscope, Zap } from 'lucide-react';
+import { ArrowLeft, Clock, Droplets, Smile, Sparkles, Stethoscope, Zap } from 'lucide-react';
 import {
   FILTER_TABS,
   SERVICES,
@@ -50,6 +50,12 @@ const CATEGORY_STYLE: Record<
     textAccent: 'text-[#2E64AA] dark:text-[#74A9EC]',
     icon: <Droplets className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
   },
+  'طب وتجميل الأسنان': {
+    tileBg: 'bg-[#E4F4F7] dark:bg-[#132F36]',
+    iconColor: 'text-[#0E7490] dark:text-[#5CD0E2]',
+    textAccent: 'text-[#0E7490] dark:text-[#5CD0E2]',
+    icon: <Smile className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />,
+  },
 };
 
 const QUICK_CATEGORIES: ServiceCategory[] = [
@@ -57,6 +63,7 @@ const QUICK_CATEGORIES: ServiceCategory[] = [
   'الليزر',
   'التجميل غير الجراحي',
   'العناية بالبشرة',
+  'طب وتجميل الأسنان',
 ];
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
@@ -79,17 +86,17 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               الخدمات الطبية
             </p>
             <h2 className="text-[clamp(1.75rem,3vw,2.4rem)] font-bold text-[#132629] dark:text-[#EAF4F3] leading-[1.3]">
-              رعاية متكاملة مصممة حسب احتياج بشرتك
+              رعاية متكاملة لبشرتك وابتسامتك
             </h2>
           </div>
           <p className="text-[15px] leading-[1.7] text-[#586E71] dark:text-[#8FB0B2] max-w-md">
-            اختر التصنيف لاستعراض أبرز الجلسات، ويمكنك الضغط على أي خدمة لتحديدها مباشرة داخل
-            نموذج الحجز أدناه.
+            اختر التصنيف لاستعراض أبرز خدمات الجلدية والليزر وتجميل الأسنان، ويمكنك الضغط على
+            أي خدمة لتحديدها مباشرة داخل نموذج الحجز أدناه.
           </p>
         </Reveal>
 
-        {/* Reference-inspired 4 pastel service icon tiles ("Our Services" row) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 mb-8">
+        {/* Reference-inspired pastel service icon tiles ("Our Services" row) */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5 sm:gap-4 mb-8">
           {QUICK_CATEGORIES.map((category) => {
             const meta = CATEGORY_STYLE[category];
             const isSelected = activeTab === category;
@@ -98,7 +105,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 key={category}
                 type="button"
                 onClick={() => setActiveTab((prev) => (prev === category ? 'الكل' : category))}
-                className={`card-elevated card-elevated-hover group flex flex-col items-center justify-center gap-3 rounded-2xl p-5 border cursor-pointer ${
+                className={`card-elevated card-elevated-hover group flex flex-col items-center justify-center gap-3 rounded-2xl p-4 sm:p-5 border cursor-pointer last:col-span-2 md:last:col-span-1 ${
                   isSelected
                     ? 'bg-white dark:bg-[#142A2E] border-[#168A8B] dark:border-[#2FB3B5]'
                     : 'bg-white dark:bg-[#0F2023] border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B]/60 dark:hover:border-[#2FB3B5]/60'
