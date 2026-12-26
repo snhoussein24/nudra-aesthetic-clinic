@@ -37,7 +37,7 @@
   }
 
   .dark *:focus-visible {
-    outline-color: #2fb3b5;
+    outline-color: #ff0000;
   }
 
   h1,
@@ -75,7 +75,7 @@
 }
 
 .dark .surface-wave-bg {
-  background-color: #091517;
+  background-color: #ff0000;
   background-image:
     radial-gradient(ellipse 65% 55% at 88% 12%, rgba(22, 138, 139, 0.2) 0%, rgba(22, 138, 139, 0) 68%),
     radial-gradient(ellipse 60% 50% at 12% 82%, rgba(47, 179, 181, 0.14) 0%, rgba(47, 179, 181, 0) 65%),
