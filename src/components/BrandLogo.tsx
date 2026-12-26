@@ -26,7 +26,7 @@ export function BrandLogo({ variant = 'default', size = 32 }: BrandLogoProps) {
         className={
           isFooter
             ? 'fill-[#2FB3B5]/70'
-            : 'fill-[#168A8B]/65 dark:fill-[#2FB3B5]/65'
+            : 'fill-[#168A8B]/65 dark:fill-[#72E8D2]/65'
         }
       />
       {/* Right embracing petal */}
@@ -35,14 +35,14 @@ export function BrandLogo({ variant = 'default', size = 32 }: BrandLogoProps) {
         className={
           isFooter
             ? 'fill-[#2FB3B5]/70'
-            : 'fill-[#168A8B]/65 dark:fill-[#2FB3B5]/65'
+            : 'fill-[#168A8B]/65 dark:fill-[#72E8D2]/65'
         }
       />
       {/* Central luminous lotus droplet */}
       <path
         d="M18 4.5C18 4.5 11.5 12.2 11.5 19.2C11.5 23.6 14.4 27 18 28.6C21.6 27 24.5 23.6 24.5 19.2C24.5 12.2 18 4.5 18 4.5Z"
         className={
-          isFooter ? 'fill-[#5CCFD1]' : 'fill-[#168A8B] dark:fill-[#2FB3B5]'
+          isFooter ? 'fill-[#5CCFD1]' : 'fill-[#168A8B] dark:fill-[#72E8D2]'
         }
       />
       {/* Subtle inner radiance facet */}
@@ -50,8 +50,8 @@ export function BrandLogo({ variant = 'default', size = 32 }: BrandLogoProps) {
         d="M18 11.5C18 11.5 14.8 15.6 14.8 19.3C14.8 21.5 16.2 23.2 18 24.1C19.8 23.2 21.2 21.5 21.2 19.3C21.2 15.6 18 11.5 18 11.5Z"
         className={
           isFooter
-            ? 'fill-[#0E4D51]/90 dark:fill-[#061012]/90'
-            : 'fill-[#F5FBFB] dark:fill-[#091517]'
+            ? 'fill-[#0E4D51]/90 dark:fill-[#124830]/90'
+            : 'fill-[#F5FBFB] dark:fill-[#1F7A52]'
         }
       />
       {/* Delicate centre pearl */}
@@ -60,7 +60,7 @@ export function BrandLogo({ variant = 'default', size = 32 }: BrandLogoProps) {
         cy="19.1"
         r="1.9"
         className={
-          isFooter ? 'fill-[#9EF0F0]' : 'fill-[#168A8B] dark:fill-[#2FB3B5]'
+          isFooter ? 'fill-[#9EF0F0]' : 'fill-[#168A8B] dark:fill-[#72E8D2]'
         }
       />
       {/* Clean hairline arc base */}
@@ -71,7 +71,7 @@ export function BrandLogo({ variant = 'default', size = 32 }: BrandLogoProps) {
         className={
           isFooter
             ? 'stroke-[#6CE0E2]/70'
-            : 'stroke-[#168A8B]/55 dark:stroke-[#2FB3B5]/60'
+            : 'stroke-[#168A8B]/55 dark:stroke-[#72E8D2]/60'
         }
       />
     </svg>

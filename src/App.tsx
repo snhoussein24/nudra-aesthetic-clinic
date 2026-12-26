@@ -70,7 +70,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F2F9F8] dark:bg-[#091517] text-[#132629] dark:text-[#EAF4F3] flex flex-col transition-colors duration-200">
+      <div className="min-h-screen bg-[#F2F9F8] dark:bg-[#1F7A52] text-[#132629] dark:text-[#F1FAF6] flex flex-col transition-colors duration-200">
         <Navbar
           onBookClick={scrollToBooking}
           theme={theme}

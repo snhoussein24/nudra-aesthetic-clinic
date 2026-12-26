@@ -21,13 +21,13 @@ export function ImageWithFallback({
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#EAF4F3] via-[#DCEFED] to-[#CFE9E7] dark:from-[#0F2629] dark:via-[#143034] dark:to-[#0C1D20] text-[#168A8B] dark:text-[#2FB3B5] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#EAF4F3] via-[#DCEFED] to-[#CFE9E7] dark:from-[#165A3C] dark:via-[#124B32] dark:to-[#134E34] text-[#168A8B] dark:text-[#72E8D2] p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
         <Sparkles className="h-7 w-7 opacity-80" strokeWidth={1.5} aria-hidden="true" />
         {fallbackTitle && (
-          <span className="text-sm font-medium text-[#132629]/80 dark:text-[#EAF4F3]/80">
+          <span className="text-sm font-medium text-[#132629]/80 dark:text-[#F1FAF6]/80">
             {fallbackTitle}
           </span>
         )}

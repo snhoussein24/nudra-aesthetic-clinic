@@ -18,7 +18,7 @@ export function Footer() {
 
   return (
     <>
-      <footer className="relative overflow-hidden bg-[#0E4D51] dark:bg-[#061012] text-[#EAF8F7] pt-14 pb-10 border-t border-transparent dark:border-[#1E3A3F]">
+      <footer className="relative overflow-hidden bg-[#0E4D51] dark:bg-[#124830] text-[#EAF8F7] pt-14 pb-10 border-t border-transparent dark:border-[#2E8C62]">
         <div
           className="pattern-dots absolute top-8 left-8 w-36 h-28 opacity-35 pointer-events-none hidden md:block"
           aria-hidden="true"
@@ -96,7 +96,7 @@ export function Footer() {
                   href={floatingWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-5 py-2.5 text-[14px] font-semibold text-white dark:text-[#061A1C] hover:bg-[#1B999A] dark:hover:bg-[#3FC3C5] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#168A8B] dark:bg-[#72E8D2] px-5 py-2.5 text-[14px] font-semibold text-white dark:text-[#0C3323] hover:bg-[#1B999A] dark:hover:bg-[#8AF0DD] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>تحدث معنا عبر واتساب</span>
@@ -118,7 +118,7 @@ export function Footer() {
         rel="noopener noreferrer"
         aria-label="التواصل السريع عبر واتساب"
         title="تواصل عبر واتساب"
-        className="fixed bottom-5 left-5 z-40 w-[52px] h-[52px] rounded-full bg-[#168A8B] dark:bg-[#2FB3B5] text-white dark:text-[#072022] border-2 border-white/80 dark:border-[#091517] shadow-[0_10px_28px_rgba(14,77,81,0.34)] flex items-center justify-center hover:bg-[#117172] dark:hover:bg-[#3FC3C5] hover:scale-105 transition-all duration-200"
+        className="fixed bottom-5 left-5 z-40 w-[52px] h-[52px] rounded-full bg-[#168A8B] dark:bg-[#72E8D2] text-white dark:text-[#0C3323] border-2 border-white/80 dark:border-[#1F7A52] shadow-[0_10px_28px_rgba(14,77,81,0.34)] flex items-center justify-center hover:bg-[#117172] dark:hover:bg-[#8AF0DD] hover:scale-105 transition-all duration-200"
       >
         <MessageCircle className="h-5.5 w-5.5" strokeWidth={2} aria-hidden="true" />
       </a>

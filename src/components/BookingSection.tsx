@@ -208,33 +208,33 @@ export function BookingSection({
   return (
     <section
       id="booking"
-      className="py-16 sm:py-24 bg-white dark:bg-[#091517] border-y border-[#D8EAE9] dark:border-[#1E3A3F] scroll-mt-16"
+      className="py-16 sm:py-24 bg-white dark:bg-[#1F7A52] border-y border-[#D8EAE9] dark:border-[#2E8C62] scroll-mt-16"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <Reveal className="lg:col-span-5 lg:sticky lg:top-24">
-            <p className="text-sm font-semibold text-[#168A8B] dark:text-[#2FB3B5] mb-2.5">
+            <p className="text-sm font-semibold text-[#168A8B] dark:text-[#72E8D2] mb-2.5">
               حجز موعد
             </p>
-            <h2 className="text-[clamp(1.75rem,3vw,2.35rem)] font-bold text-[#132629] dark:text-[#EAF4F3] leading-[1.3] mb-4">
+            <h2 className="text-[clamp(1.75rem,3vw,2.35rem)] font-bold text-[#132629] dark:text-[#F1FAF6] leading-[1.3] mb-4">
               احجز استشارتك خلال أقل من دقيقة
             </h2>
-            <p className="text-[15.5px] leading-[1.82] text-[#586E71] dark:text-[#8FB0B2] mb-8">
+            <p className="text-[15.5px] leading-[1.82] text-[#586E71] dark:text-[#CBE8DA] mb-8">
               اختر الفرع والخدمة والوقت الأنسب لك، وسيتواصل معك فريق الاستقبال عبر واتساب أو
               الاتصال لتأكيد الموعد النهائي وفق التوافر.
             </p>
 
-            <div className="space-y-4 border-t border-[#D8EAE9] dark:border-[#1E3A3F] pt-6">
+            <div className="space-y-4 border-t border-[#D8EAE9] dark:border-[#2E8C62] pt-6">
               {BRANCHES.map((b) => (
                 <div key={b.name} className="flex items-start gap-3">
-                  <span className="w-8 h-8 rounded-lg bg-[#E6F6F5] dark:bg-[#143235] text-[#168A8B] dark:text-[#2FB3B5] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-8 h-8 rounded-lg bg-[#E6F6F5] dark:bg-[#124B32] text-[#168A8B] dark:text-[#72E8D2] flex items-center justify-center shrink-0 mt-0.5">
                     <MapPin className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-[15px] font-bold text-[#132629] dark:text-[#EAF4F3]">
+                    <p className="text-[15px] font-bold text-[#132629] dark:text-[#F1FAF6]">
                       فرع {b.name}
                     </p>
-                    <p className="text-[13.5px] text-[#586E71] dark:text-[#8FB0B2] mt-0.5">
+                    <p className="text-[13.5px] text-[#586E71] dark:text-[#CBE8DA] mt-0.5">
                       {b.address}
                     </p>
                   </div>
@@ -242,13 +242,13 @@ export function BookingSection({
               ))}
             </div>
 
-            <div className="mt-6 pt-6 border-t border-[#D8EAE9] dark:border-[#1E3A3F] flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-[#586E71] dark:text-[#8FB0B2]">
+            <div className="mt-6 pt-6 border-t border-[#D8EAE9] dark:border-[#2E8C62] flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-[#586E71] dark:text-[#CBE8DA]">
               <span className="inline-flex items-center gap-2">
-                <Clock className="h-4 w-4 text-[#168A8B] dark:text-[#2FB3B5]" strokeWidth={1.8} aria-hidden="true" />
+                <Clock className="h-4 w-4 text-[#168A8B] dark:text-[#72E8D2]" strokeWidth={1.8} aria-hidden="true" />
                 <span>{CLINIC_INFO.workingHours}</span>
               </span>
               <span className="inline-flex items-center gap-2 tabular-nums" dir="ltr">
-                <Phone className="h-4 w-4 text-[#168A8B] dark:text-[#2FB3B5]" strokeWidth={1.8} aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#168A8B] dark:text-[#72E8D2]" strokeWidth={1.8} aria-hidden="true" />
                 <span>{CLINIC_INFO.displayPhone}</span>
               </span>
             </div>
@@ -258,10 +258,10 @@ export function BookingSection({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className={`card-elevated bg-[#F5FBFB] dark:bg-[#0F2023] border rounded-[24px] p-6 sm:p-8 transition-colors duration-300 ${
+              className={`card-elevated bg-[#F5FBFB] dark:bg-[#165A3C] border rounded-[24px] p-6 sm:p-8 transition-colors duration-300 ${
                 justSelectedNotice
-                  ? 'border-[#168A8B] dark:border-[#2FB3B5]'
-                  : 'border-[#D8EAE9] dark:border-[#1E3A3F]'
+                  ? 'border-[#168A8B] dark:border-[#72E8D2]'
+                  : 'border-[#D8EAE9] dark:border-[#2E8C62]'
               }`}
             >
               <AnimatePresence>
@@ -271,11 +271,11 @@ export function BookingSection({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.2 }}
-                    className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#E3F3F2] dark:bg-[#143235] border border-[#BDE0DE] dark:border-[#235056] px-4 py-3 text-[13.5px] text-[#0E4D51] dark:text-[#EAF4F3]"
+                    className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#E3F3F2] dark:bg-[#124B32] border border-[#BDE0DE] dark:border-[#38A474] px-4 py-3 text-[13.5px] text-[#0E4D51] dark:text-[#F1FAF6]"
                   >
                     <span className="inline-flex items-center gap-2 font-medium">
                       <Sparkles
-                        className="h-4 w-4 text-[#168A8B] dark:text-[#2FB3B5] shrink-0"
+                        className="h-4 w-4 text-[#168A8B] dark:text-[#72E8D2] shrink-0"
                         aria-hidden="true"
                       />
                       {selectedDoctor
@@ -286,7 +286,7 @@ export function BookingSection({
                       <button
                         type="button"
                         onClick={onClearDoctor}
-                        className="text-[12.5px] underline underline-offset-4 hover:text-[#168A8B] dark:hover:text-[#2FB3B5] cursor-pointer"
+                        className="text-[12.5px] underline underline-offset-4 hover:text-[#168A8B] dark:hover:text-[#72E8D2] cursor-pointer"
                       >
                         إزالة التحديد
                       </button>
@@ -297,7 +297,7 @@ export function BookingSection({
 
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-bold text-[#132629] dark:text-[#EAF4F3] mb-2.5">
+                  <label className="block text-sm font-bold text-[#132629] dark:text-[#F1FAF6] mb-2.5">
                     اختر الفرع
                   </label>
                   <div className="grid grid-cols-3 gap-2.5">
@@ -310,8 +310,8 @@ export function BookingSection({
                           onClick={() => setBranch(b.name)}
                           className={`min-h-[46px] rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors duration-200 border cursor-pointer ${
                             active
-                              ? 'bg-[#168A8B] dark:bg-[#2FB3B5] text-white dark:text-[#072022] border-[#168A8B] dark:border-[#2FB3B5]'
-                              : 'bg-white dark:bg-[#142A2E] text-[#132629] dark:text-[#EAF4F3] border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5]'
+                              ? 'bg-[#168A8B] dark:bg-[#72E8D2] text-white dark:text-[#0C3323] border-[#168A8B] dark:border-[#72E8D2]'
+                              : 'bg-white dark:bg-[#134D34] text-[#132629] dark:text-[#F1FAF6] border-[#D8EAE9] dark:border-[#2E8C62] hover:border-[#168A8B] dark:hover:border-[#72E8D2]'
                           }`}
                         >
                           {b.name}
@@ -325,7 +325,7 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="booking-category"
-                      className="block text-sm font-bold text-[#132629] dark:text-[#EAF4F3] mb-2"
+                      className="block text-sm font-bold text-[#132629] dark:text-[#F1FAF6] mb-2"
                     >
                       تصنيف الخدمة
                     </label>
@@ -333,7 +333,7 @@ export function BookingSection({
                       id="booking-category"
                       value={category}
                       onChange={(e) => handleCategoryChange(e.target.value as ServiceCategory)}
-                      className="w-full min-h-[48px] rounded-xl border border-[#D8EAE9] dark:border-[#1E3A3F] bg-white dark:bg-[#142A2E] px-4 py-2.5 text-[14.5px] text-[#132629] dark:text-[#EAF4F3] focus:border-[#168A8B] dark:focus:border-[#2FB3B5] focus:outline-none transition-colors"
+                      className="w-full min-h-[48px] rounded-xl border border-[#D8EAE9] dark:border-[#2E8C62] bg-white dark:bg-[#134D34] px-4 py-2.5 text-[14.5px] text-[#132629] dark:text-[#F1FAF6] focus:border-[#168A8B] dark:focus:border-[#72E8D2] focus:outline-none transition-colors"
                     >
                       {CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -346,7 +346,7 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="booking-service"
-                      className="block text-sm font-bold text-[#132629] dark:text-[#EAF4F3] mb-2"
+                      className="block text-sm font-bold text-[#132629] dark:text-[#F1FAF6] mb-2"
                     >
                       الخدمة المطلوبة
                     </label>
@@ -354,7 +354,7 @@ export function BookingSection({
                       id="booking-service"
                       value={serviceId}
                       onChange={(e) => setServiceId(e.target.value)}
-                      className="w-full min-h-[48px] rounded-xl border border-[#D8EAE9] dark:border-[#1E3A3F] bg-white dark:bg-[#142A2E] px-4 py-2.5 text-[14.5px] text-[#132629] dark:text-[#EAF4F3] focus:border-[#168A8B] dark:focus:border-[#2FB3B5] focus:outline-none transition-colors"
+                      className="w-full min-h-[48px] rounded-xl border border-[#D8EAE9] dark:border-[#2E8C62] bg-white dark:bg-[#134D34] px-4 py-2.5 text-[14.5px] text-[#132629] dark:text-[#F1FAF6] focus:border-[#168A8B] dark:focus:border-[#72E8D2] focus:outline-none transition-colors"
                     >
                       {servicesInCategory.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -366,7 +366,7 @@ export function BookingSection({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-[#132629] dark:text-[#EAF4F3] mb-2.5">
+                  <label className="block text-sm font-bold text-[#132629] dark:text-[#F1FAF6] mb-2.5">
                     الفترة المفضلة
                   </label>
                   <div className="grid grid-cols-2 gap-3 mb-4">
@@ -379,16 +379,16 @@ export function BookingSection({
                           onClick={() => handlePeriodChange(t.value)}
                           className={`min-h-[58px] rounded-xl px-4 py-2.5 border text-right transition-colors duration-200 cursor-pointer ${
                             active
-                              ? 'bg-[#168A8B] dark:bg-[#2FB3B5] text-white dark:text-[#072022] border-[#168A8B] dark:border-[#2FB3B5]'
-                              : 'bg-white dark:bg-[#142A2E] text-[#132629] dark:text-[#EAF4F3] border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5]'
+                              ? 'bg-[#168A8B] dark:bg-[#72E8D2] text-white dark:text-[#0C3323] border-[#168A8B] dark:border-[#72E8D2]'
+                              : 'bg-white dark:bg-[#134D34] text-[#132629] dark:text-[#F1FAF6] border-[#D8EAE9] dark:border-[#2E8C62] hover:border-[#168A8B] dark:hover:border-[#72E8D2]'
                           }`}
                         >
                           <span className="block text-sm font-bold">{t.value}</span>
                           <span
                             className={`block text-[12px] mt-0.5 tabular-nums ${
                               active
-                                ? 'text-white/85 dark:text-[#072022]/80'
-                                : 'text-[#586E71] dark:text-[#8FB0B2]'
+                                ? 'text-white/85 dark:text-[#0C3323]/80'
+                                : 'text-[#586E71] dark:text-[#CBE8DA]'
                             }`}
                           >
                             {t.hint}
@@ -400,7 +400,7 @@ export function BookingSection({
 
                   {/* Reference-inspired Available Time slot pills */}
                   <div aria-label="الأوقات المقترحة">
-                    <span className="block text-[13px] font-medium text-[#586E71] dark:text-[#8FB0B2] mb-2">
+                    <span className="block text-[13px] font-medium text-[#586E71] dark:text-[#CBE8DA] mb-2">
                       الأوقات المقترحة
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -413,8 +413,8 @@ export function BookingSection({
                             onClick={() => setTimeSlot(slot.value)}
                             className={`min-h-[42px] px-4 py-2 rounded-xl border text-[13.5px] font-semibold tabular-nums whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                               isSelected
-                                ? 'bg-[#168A8B] dark:bg-[#2FB3B5] text-white dark:text-[#072022] border-[#168A8B] dark:border-[#2FB3B5] shadow-[0_6px_14px_rgba(22,138,139,0.22)] dark:shadow-none'
-                                : 'bg-white dark:bg-[#142A2E] text-[#132629] dark:text-[#EAF4F3] border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5]'
+                                ? 'bg-[#168A8B] dark:bg-[#72E8D2] text-white dark:text-[#0C3323] border-[#168A8B] dark:border-[#72E8D2] shadow-[0_6px_14px_rgba(22,138,139,0.22)] dark:shadow-none'
+                                : 'bg-white dark:bg-[#134D34] text-[#132629] dark:text-[#F1FAF6] border-[#D8EAE9] dark:border-[#2E8C62] hover:border-[#168A8B] dark:hover:border-[#72E8D2]'
                             }`}
                           >
                             {slot.value}
@@ -429,13 +429,13 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="booking-name"
-                      className="block text-sm font-bold text-[#132629] dark:text-[#EAF4F3] mb-2"
+                      className="block text-sm font-bold text-[#132629] dark:text-[#F1FAF6] mb-2"
                     >
                       الاسم الكامل
                     </label>
                     <div className="relative">
                       <User
-                        className="h-4 w-4 text-[#586E71] dark:text-[#8FB0B2] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                        className="h-4 w-4 text-[#586E71] dark:text-[#CBE8DA] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                         strokeWidth={1.75}
                         aria-hidden="true"
                       />
@@ -451,10 +451,10 @@ export function BookingSection({
                         placeholder="مثال: سارة عبدالله المحمد"
                         aria-invalid={Boolean(errors.fullName)}
                         aria-describedby={errors.fullName ? 'name-error' : undefined}
-                        className={`w-full min-h-[48px] rounded-xl border bg-white dark:bg-[#142A2E] pr-10 pl-4 py-2.5 text-[14.5px] text-[#132629] dark:text-[#EAF4F3] placeholder:text-[#586E71]/60 dark:placeholder:text-[#8FB0B2]/50 focus:outline-none transition-colors ${
+                        className={`w-full min-h-[48px] rounded-xl border bg-white dark:bg-[#134D34] pr-10 pl-4 py-2.5 text-[14.5px] text-[#132629] dark:text-[#F1FAF6] placeholder:text-[#586E71]/60 dark:placeholder:text-[#CBE8DA]/50 focus:outline-none transition-colors ${
                           errors.fullName
                             ? 'border-[#C9443A] focus:border-[#C9443A]'
-                            : 'border-[#D8EAE9] dark:border-[#1E3A3F] focus:border-[#168A8B] dark:focus:border-[#2FB3B5]'
+                            : 'border-[#D8EAE9] dark:border-[#2E8C62] focus:border-[#168A8B] dark:focus:border-[#72E8D2]'
                         }`}
                       />
                     </div>
@@ -468,13 +468,13 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="booking-phone"
-                      className="block text-sm font-bold text-[#132629] dark:text-[#EAF4F3] mb-2"
+                      className="block text-sm font-bold text-[#132629] dark:text-[#F1FAF6] mb-2"
                     >
                       رقم الجوال السعودي
                     </label>
                     <div className="relative">
                       <Phone
-                        className="h-4 w-4 text-[#586E71] dark:text-[#8FB0B2] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                        className="h-4 w-4 text-[#586E71] dark:text-[#CBE8DA] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                         strokeWidth={1.75}
                         aria-hidden="true"
                       />
@@ -492,10 +492,10 @@ export function BookingSection({
                         placeholder="05xxxxxxxx"
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby={errors.phone ? 'phone-error' : undefined}
-                        className={`w-full min-h-[48px] rounded-xl border bg-white dark:bg-[#142A2E] pr-10 pl-4 py-2.5 text-right tabular-nums text-[14.5px] text-[#132629] dark:text-[#EAF4F3] placeholder:text-[#586E71]/60 dark:placeholder:text-[#8FB0B2]/50 focus:outline-none transition-colors ${
+                        className={`w-full min-h-[48px] rounded-xl border bg-white dark:bg-[#134D34] pr-10 pl-4 py-2.5 text-right tabular-nums text-[14.5px] text-[#132629] dark:text-[#F1FAF6] placeholder:text-[#586E71]/60 dark:placeholder:text-[#CBE8DA]/50 focus:outline-none transition-colors ${
                           errors.phone
                             ? 'border-[#C9443A] focus:border-[#C9443A]'
-                            : 'border-[#D8EAE9] dark:border-[#1E3A3F] focus:border-[#168A8B] dark:focus:border-[#2FB3B5]'
+                            : 'border-[#D8EAE9] dark:border-[#2E8C62] focus:border-[#168A8B] dark:focus:border-[#72E8D2]'
                         }`}
                       />
                     </div>
@@ -510,11 +510,11 @@ export function BookingSection({
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full min-h-[54px] rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-6 py-3.5 text-[15.5px] font-bold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors duration-200 cursor-pointer shadow-[0_10px_24px_rgba(22,138,139,0.22)] dark:shadow-none"
+                    className="w-full min-h-[54px] rounded-xl bg-[#168A8B] dark:bg-[#72E8D2] px-6 py-3.5 text-[15.5px] font-bold text-white dark:text-[#0C3323] hover:bg-[#117172] dark:hover:bg-[#8AF0DD] transition-colors duration-200 cursor-pointer shadow-[0_10px_24px_rgba(22,138,139,0.22)] dark:shadow-none"
                   >
                     تأكيد طلب الحجز
                   </button>
-                  <p className="text-[12.5px] text-[#586E71] dark:text-[#8FB0B2] text-center mt-3">
+                  <p className="text-[12.5px] text-[#586E71] dark:text-[#CBE8DA] text-center mt-3">
                     نموذج عرض تفاعلي — لن يتم تحصيل أي رسوم إلكترونية أو حفظ بيانات شخصية على
                     خوادم خارجية.
                   </p>
@@ -547,73 +547,73 @@ export function BookingSection({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
               transition={{ duration: 0.28, ease: EASE_SETTLE }}
-              className="relative z-10 w-full max-w-lg rounded-[24px] bg-white dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] p-6 sm:p-8 shadow-[0_24px_60px_rgba(9,21,23,0.3)]"
+              className="relative z-10 w-full max-w-lg rounded-[24px] bg-white dark:bg-[#165A3C] border border-[#D8EAE9] dark:border-[#2E8C62] p-6 sm:p-8 shadow-[0_24px_60px_rgba(9,21,23,0.3)]"
             >
               <button
                 type="button"
                 onClick={() => setConfirmation(null)}
-                className="absolute left-5 top-5 w-9 h-9 rounded-xl border border-[#D8EAE9] dark:border-[#1E3A3F] flex items-center justify-center text-[#586E71] dark:text-[#8FB0B2] hover:text-[#132629] dark:hover:text-[#EAF4F3] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] transition-colors cursor-pointer"
+                className="absolute left-5 top-5 w-9 h-9 rounded-xl border border-[#D8EAE9] dark:border-[#2E8C62] flex items-center justify-center text-[#586E71] dark:text-[#CBE8DA] hover:text-[#132629] dark:hover:text-[#F1FAF6] hover:border-[#168A8B] dark:hover:border-[#72E8D2] transition-colors cursor-pointer"
                 aria-label="إغلاق نافذة التأكيد"
               >
                 <X className="h-4.5 w-4.5" />
               </button>
 
-              <div className="w-12 h-12 rounded-2xl bg-[#E6F6F5] dark:bg-[#143235] text-[#168A8B] dark:text-[#2FB3B5] flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#E6F6F5] dark:bg-[#124B32] text-[#168A8B] dark:text-[#72E8D2] flex items-center justify-center mb-4">
                 <CheckCircle2 className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
               </div>
 
               <h3
                 id="booking-confirmed-title"
-                className="text-xl sm:text-2xl font-bold text-[#132629] dark:text-[#EAF4F3]"
+                className="text-xl sm:text-2xl font-bold text-[#132629] dark:text-[#F1FAF6]"
               >
                 تم استلام طلب حجزك بنجاح
               </h3>
-              <p className="text-[14.5px] text-[#586E71] dark:text-[#8FB0B2] mt-2 leading-relaxed">
+              <p className="text-[14.5px] text-[#586E71] dark:text-[#CBE8DA] mt-2 leading-relaxed">
                 يمكنك إرسال ملخص الطلب مباشرة عبر واتساب لتسريع تأكيد الموعد مع فريق الاستقبال.
               </p>
 
-              <dl className="mt-6 rounded-2xl bg-[#F5FBFB] dark:bg-[#142A2E] border border-[#D8EAE9] dark:border-[#1E3A3F] divide-y divide-[#D8EAE9] dark:divide-[#1E3A3F] text-[14px]">
+              <dl className="mt-6 rounded-2xl bg-[#F5FBFB] dark:bg-[#134D34] border border-[#D8EAE9] dark:border-[#2E8C62] divide-y divide-[#D8EAE9] dark:divide-[#2E8C62] text-[14px]">
                 <div className="px-4 py-3 flex items-center justify-between gap-4">
-                  <dt className="text-[#586E71] dark:text-[#8FB0B2]">رقم الطلب</dt>
-                  <dd className="font-bold text-[#168A8B] dark:text-[#2FB3B5] tabular-nums" dir="ltr">
+                  <dt className="text-[#586E71] dark:text-[#CBE8DA]">رقم الطلب</dt>
+                  <dd className="font-bold text-[#168A8B] dark:text-[#72E8D2] tabular-nums" dir="ltr">
                     {confirmation.reference}
                   </dd>
                 </div>
                 <div className="px-4 py-3 flex items-center justify-between gap-4">
-                  <dt className="text-[#586E71] dark:text-[#8FB0B2]">الاسم</dt>
-                  <dd className="font-medium text-[#132629] dark:text-[#EAF4F3]">
+                  <dt className="text-[#586E71] dark:text-[#CBE8DA]">الاسم</dt>
+                  <dd className="font-medium text-[#132629] dark:text-[#F1FAF6]">
                     {confirmation.fullName}
                   </dd>
                 </div>
                 <div className="px-4 py-3 flex items-center justify-between gap-4">
-                  <dt className="text-[#586E71] dark:text-[#8FB0B2]">رقم الجوال</dt>
-                  <dd className="font-medium text-[#132629] dark:text-[#EAF4F3] tabular-nums" dir="ltr">
+                  <dt className="text-[#586E71] dark:text-[#CBE8DA]">رقم الجوال</dt>
+                  <dd className="font-medium text-[#132629] dark:text-[#F1FAF6] tabular-nums" dir="ltr">
                     {confirmation.phone}
                   </dd>
                 </div>
                 <div className="px-4 py-3 flex items-center justify-between gap-4">
-                  <dt className="text-[#586E71] dark:text-[#8FB0B2]">الفرع</dt>
-                  <dd className="font-medium text-[#132629] dark:text-[#EAF4F3]">
+                  <dt className="text-[#586E71] dark:text-[#CBE8DA]">الفرع</dt>
+                  <dd className="font-medium text-[#132629] dark:text-[#F1FAF6]">
                     حي {confirmation.branch}
                   </dd>
                 </div>
                 <div className="px-4 py-3 flex items-center justify-between gap-4">
-                  <dt className="text-[#586E71] dark:text-[#8FB0B2]">الخدمة</dt>
-                  <dd className="font-medium text-[#132629] dark:text-[#EAF4F3] text-left">
+                  <dt className="text-[#586E71] dark:text-[#CBE8DA]">الخدمة</dt>
+                  <dd className="font-medium text-[#132629] dark:text-[#F1FAF6] text-left">
                     {confirmation.serviceName}
                   </dd>
                 </div>
                 {confirmation.doctorName && (
                   <div className="px-4 py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#586E71] dark:text-[#8FB0B2]">الطبيب المفضل</dt>
-                    <dd className="font-medium text-[#132629] dark:text-[#EAF4F3]">
+                    <dt className="text-[#586E71] dark:text-[#CBE8DA]">الطبيب المفضل</dt>
+                    <dd className="font-medium text-[#132629] dark:text-[#F1FAF6]">
                       {confirmation.doctorName}
                     </dd>
                   </div>
                 )}
                 <div className="px-4 py-3 flex items-center justify-between gap-4">
-                  <dt className="text-[#586E71] dark:text-[#8FB0B2]">الوقت المفضل</dt>
-                  <dd className="font-medium text-[#132629] dark:text-[#EAF4F3] tabular-nums">
+                  <dt className="text-[#586E71] dark:text-[#CBE8DA]">الوقت المفضل</dt>
+                  <dd className="font-medium text-[#132629] dark:text-[#F1FAF6] tabular-nums">
                     {confirmation.preferredTime} · {confirmation.timeSlot}
                   </dd>
                 </div>
@@ -624,7 +624,7 @@ export function BookingSection({
                   href={buildWhatsAppUrl(whatsappConfirmMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-5 py-3 text-[14.5px] font-bold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors whitespace-nowrap"
+                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-[#168A8B] dark:bg-[#72E8D2] px-5 py-3 text-[14.5px] font-bold text-white dark:text-[#0C3323] hover:bg-[#117172] dark:hover:bg-[#8AF0DD] transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
                   <span>إرسال التأكيد عبر واتساب</span>
@@ -633,7 +633,7 @@ export function BookingSection({
                 <button
                   type="button"
                   onClick={handleResetAfterConfirm}
-                  className="min-h-[48px] rounded-xl border border-[#D8EAE9] dark:border-[#1E3A3F] bg-white dark:bg-[#142A2E] px-5 py-3 text-[14.5px] font-medium text-[#132629] dark:text-[#EAF4F3] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] transition-colors whitespace-nowrap cursor-pointer"
+                  className="min-h-[48px] rounded-xl border border-[#D8EAE9] dark:border-[#2E8C62] bg-white dark:bg-[#134D34] px-5 py-3 text-[14.5px] font-medium text-[#132629] dark:text-[#F1FAF6] hover:border-[#168A8B] dark:hover:border-[#72E8D2] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   حجز جديد
                 </button>

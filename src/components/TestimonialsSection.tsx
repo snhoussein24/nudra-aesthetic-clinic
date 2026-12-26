@@ -8,7 +8,7 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden bg-white dark:bg-[#0B191C] border-t border-[#D8EAE9]/70 dark:border-[#1E3A3F]/60 py-16 sm:py-24"
+      className="relative overflow-hidden bg-white dark:bg-[#1A6A47] border-t border-[#D8EAE9]/70 dark:border-[#2E8C62]/60 py-16 sm:py-24"
     >
       <div
         className="pattern-dots absolute top-10 right-6 w-32 h-24 opacity-45 pointer-events-none hidden lg:block"
@@ -22,20 +22,20 @@ export function TestimonialsSection() {
       <div className="relative max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <Reveal className="max-w-xl">
-            <p className="text-sm font-semibold text-[#168A8B] dark:text-[#2FB3B5] mb-2.5">
+            <p className="text-sm font-semibold text-[#168A8B] dark:text-[#72E8D2] mb-2.5">
               آراء عملائنا
             </p>
-            <h2 className="text-[clamp(1.75rem,3vw,2.35rem)] font-bold text-[#132629] dark:text-[#EAF4F3] leading-[1.3]">
+            <h2 className="text-[clamp(1.75rem,3vw,2.35rem)] font-bold text-[#132629] dark:text-[#F1FAF6] leading-[1.3]">
               كلمات نفخر بها من زوار عيادة نُضرة
             </h2>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="card-elevated inline-flex items-center gap-4 rounded-2xl bg-[#F5FBFB] dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] px-5 py-3.5">
-              <span className="text-3xl font-bold text-[#0E4D51] dark:text-[#EAF4F3] tabular-nums leading-none">
+            <div className="card-elevated inline-flex items-center gap-4 rounded-2xl bg-[#F5FBFB] dark:bg-[#165A3C] border border-[#D8EAE9] dark:border-[#2E8C62] px-5 py-3.5">
+              <span className="text-3xl font-bold text-[#0E4D51] dark:text-[#F1FAF6] tabular-nums leading-none">
                 5.0
               </span>
-              <div className="h-9 w-px bg-[#D8EAE9] dark:bg-[#1E3A3F]" aria-hidden="true" />
+              <div className="h-9 w-px bg-[#D8EAE9] dark:bg-[#2E8C62]" aria-hidden="true" />
               <div className="flex flex-col gap-1">
                 <div
                   className="flex items-center gap-1"
@@ -50,7 +50,7 @@ export function TestimonialsSection() {
                     />
                   ))}
                 </div>
-                <p className="text-[12.5px] font-medium text-[#586E71] dark:text-[#8FB0B2]">
+                <p className="text-[12.5px] font-medium text-[#586E71] dark:text-[#CBE8DA]">
                   تقييم كامل من 5 نجوم
                 </p>
               </div>
@@ -61,7 +61,7 @@ export function TestimonialsSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {TESTIMONIALS.map((item, idx) => (
             <Reveal key={item.id} delay={idx * 0.05} className="h-full">
-              <article className="card-elevated card-elevated-hover h-full flex flex-col justify-between bg-[#F9FDFD] dark:bg-[#0F2023] border border-[#D8EAE9] dark:border-[#1E3A3F] rounded-[24px] p-6 sm:p-7">
+              <article className="card-elevated card-elevated-hover h-full flex flex-col justify-between bg-[#F9FDFD] dark:bg-[#165A3C] border border-[#D8EAE9] dark:border-[#2E8C62] rounded-[24px] p-6 sm:p-7">
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div
@@ -78,42 +78,42 @@ export function TestimonialsSection() {
                       ))}
                     </div>
                     <Quote
-                      className="h-6 w-6 text-[#168A8B]/25 dark:text-[#2FB3B5]/30 shrink-0"
+                      className="h-6 w-6 text-[#168A8B]/25 dark:text-[#72E8D2]/30 shrink-0"
                       strokeWidth={1.6}
                       aria-hidden="true"
                     />
                   </div>
 
-                  <p className="text-[15px] leading-[1.9] text-[#284246] dark:text-[#DCEAE9]">
+                  <p className="text-[15px] leading-[1.9] text-[#284246] dark:text-[#E4F4EC]">
                     “{item.comment}”
                   </p>
                 </div>
 
-                <footer className="mt-6 pt-5 border-t border-[#D8EAE9]/80 dark:border-[#1E3A3F] flex items-center justify-between gap-3">
+                <footer className="mt-6 pt-5 border-t border-[#D8EAE9]/80 dark:border-[#2E8C62] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className="w-11 h-11 rounded-2xl bg-[#E3F3F2] dark:bg-[#143034] border border-[#CBE4E3] dark:border-[#21464B] flex items-center justify-center shrink-0 text-[15px] font-bold text-[#0E4D51] dark:text-[#7CE5E6]"
+                      className="w-11 h-11 rounded-2xl bg-[#E3F3F2] dark:bg-[#124B32] border border-[#CBE4E3] dark:border-[#359E70] flex items-center justify-center shrink-0 text-[15px] font-bold text-[#0E4D51] dark:text-[#9EF2E2]"
                       aria-hidden="true"
                     >
                       {item.initials}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h3 className="text-[15px] font-bold text-[#132629] dark:text-[#EAF4F3] truncate">
+                        <h3 className="text-[15px] font-bold text-[#132629] dark:text-[#F1FAF6] truncate">
                           {item.name}
                         </h3>
                         <BadgeCheck
-                          className="h-4 w-4 text-[#168A8B] dark:text-[#2FB3B5] shrink-0"
+                          className="h-4 w-4 text-[#168A8B] dark:text-[#72E8D2] shrink-0"
                           strokeWidth={2}
                           aria-label="تجربة موثقة"
                         />
                       </div>
-                      <p className="text-[12.5px] text-[#586E71] dark:text-[#8FB0B2] truncate mt-0.5">
+                      <p className="text-[12.5px] text-[#586E71] dark:text-[#CBE8DA] truncate mt-0.5">
                         {item.service} · فرع {item.branch}
                       </p>
                     </div>
                   </div>
-                  <span className="text-[12px] text-[#6B8487] dark:text-[#7E9FA1] whitespace-nowrap shrink-0">
+                  <span className="text-[12px] text-[#6B8487] dark:text-[#BDE2D0] whitespace-nowrap shrink-0">
                     {item.dateLabel}
                   </span>
                 </footer>
