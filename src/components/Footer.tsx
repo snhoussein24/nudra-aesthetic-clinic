@@ -8,6 +8,7 @@ const QUICK_LINKS = [
   { label: 'تجربة العيادة', href: '#experience' },
   { label: 'حجز استشارة', href: '#booking' },
   { label: 'الأسئلة الشائعة', href: '#faq' },
+  { label: 'آراء العملاء', href: '#testimonials' },
 ];
 
 export function Footer() {

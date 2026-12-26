@@ -8,6 +8,7 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ServicesSection } from './components/ServicesSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import type { ClinicService, DoctorProfile } from './data/clinicData';
 
 type ThemeMode = 'light' | 'dark';
@@ -87,6 +88,7 @@ export default function App() {
             highlightKey={highlightKey}
           />
           <FaqSection />
+          <TestimonialsSection />
         </main>
         <Footer />
       </div>

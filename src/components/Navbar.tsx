@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: 'الأطباء', href: '#doctors' },
   { label: 'تجربة العيادة', href: '#experience' },
   { label: 'الأسئلة الشائعة', href: '#faq' },
+  { label: 'آراء العملاء', href: '#testimonials' },
 ];
 
 interface NavbarProps {
