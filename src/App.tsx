@@ -9,6 +9,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ServicesSection } from './components/ServicesSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { LanguageProvider } from './i18n/LanguageContext';
 import type { ClinicService, DoctorProfile } from './data/clinicData';
 
 type ThemeMode = 'light' | 'dark';
@@ -69,8 +70,9 @@ export default function App() {
   );
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F2F9F8] dark:bg-[#091517] text-[#132629] dark:text-[#EAF4F3] flex flex-col transition-colors duration-200">
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-[#F2F9F8] dark:bg-[#091517] text-[#132629] dark:text-[#EAF4F3] flex flex-col transition-colors duration-200">
         <Navbar
           onBookClick={scrollToBooking}
           theme={theme}
@@ -92,6 +94,7 @@ export default function App() {
         </main>
         <Footer />
       </div>
-    </MotionConfig>
+      </MotionConfig>
+    </LanguageProvider>
   );
 }
