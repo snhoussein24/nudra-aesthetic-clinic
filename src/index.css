@@ -32,7 +32,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #168a8b;
+    outline: 2px solid #ff0000;
     outline-offset: 2px;
   }
 
