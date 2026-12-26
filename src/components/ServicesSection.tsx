@@ -226,7 +226,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                       {service.name}
                     </h3>
 
-                    <p className="text-[14px] leading-[1.7] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                    <p className="text-[14px] font-bold leading-[1.7] text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
                       {service.benefit}
                     </p>
 
