@@ -1,66 +1,72 @@
 import { CLINIC_INFO, EXPERIENCE_PILLARS } from '../data/clinicData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedPillar } from '../i18n/translations';
 import { ImageWithFallback } from './ImageWithFallback';
 import { Reveal } from './Reveal';
 
 export function ClinicExperience() {
+  const { copy, lang } = useLanguage();
+
   return (
     <section
       id="experience"
-      className="py-16 sm:py-24 bg-white dark:bg-[#1F7A52] border-y border-[#D8EAE9] dark:border-[#2E8C62] relative overflow-hidden"
+      className="py-16 sm:py-24 bg-white dark:bg-[#091517] border-y border-[#D8EAE9] dark:border-[#1E3A3F] relative overflow-hidden"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           <Reveal className="lg:col-span-5 flex flex-col justify-between gap-6">
             <div>
-              <p className="text-sm font-semibold text-[#168A8B] dark:text-[#72E8D2] mb-2.5">
-                لماذا نُضرة
+              <p className="text-sm font-semibold text-[#168A8B] dark:text-[#2FB3B5] mb-2.5">
+                {copy.experience.eyebrow}
               </p>
-              <h2 className="text-[clamp(1.75rem,3vw,2.35rem)] font-bold text-[#132629] dark:text-[#F1FAF6] leading-[1.3] mb-4">
-                تجربة علاجية هادئة تضع سلامتك وخصوصيتك أولاً
+              <h2 className="text-[clamp(1.75rem,3vw,2.35rem)] font-bold text-[#132629] dark:text-[#EAF4F3] leading-[1.3] mb-4">
+                {copy.experience.title}
               </h2>
-              <p className="text-[15.5px] leading-[1.82] text-[#586E71] dark:text-[#CBE8DA]">
-                صُممت أجنحة العيادة لتبتعد عن صخب العيادات التقليدية، وتجمع بين دقة البيئة الطبية
-                المعقمة وراحة المساحات الخاصة في كل خطوة من زيارتك.
+              <p className="text-[15.5px] leading-[1.82] text-[#586E71] dark:text-[#8FB0B2]">
+                {copy.experience.subtitle}
               </p>
             </div>
 
             <div className="relative">
               <div
-                className="pattern-dots absolute -bottom-3 -right-3 w-24 h-20 rounded-lg pointer-events-none hidden sm:block"
+                className="pattern-dots absolute -bottom-3 -start-3 w-24 h-20 rounded-lg pointer-events-none hidden sm:block"
                 aria-hidden="true"
               />
-              <div className="card-elevated relative z-10 w-full aspect-[4/3] rounded-[24px] overflow-hidden border border-[#D8EAE9] dark:border-[#2E8C62] bg-[#E3F3F2] dark:bg-[#165A3C]">
+              <div className="card-elevated relative z-10 w-full aspect-[4/3] rounded-[24px] overflow-hidden border border-[#D8EAE9] dark:border-[#1E3A3F] bg-[#E3F3F2] dark:bg-[#0F2023]">
                 <ImageWithFallback
                   src={CLINIC_INFO.suiteImage}
-                  alt="جناح علاج خاص ومعقم داخل عيادة نُضرة للتجميل والجلدية"
+                  alt={copy.experience.suiteAlt}
                   className="w-full h-full object-cover"
-                  fallbackTitle="جناح علاج خاص — عيادة نُضرة"
+                  fallbackTitle={copy.experience.suiteFallback}
                 />
               </div>
             </div>
           </Reveal>
 
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="divide-y divide-[#D8EAE9] dark:divide-[#2E8C62] border-y border-[#D8EAE9] dark:border-[#2E8C62]">
-              {EXPERIENCE_PILLARS.map((pillar, index) => (
-                <Reveal
-                  key={pillar.number}
-                  delay={index * 0.06}
-                  className="py-6 sm:py-7 flex items-start gap-5 sm:gap-6"
-                >
-                  <span className="w-11 h-11 rounded-2xl bg-[#E6F6F5] dark:bg-[#124B32] text-[#168A8B] dark:text-[#72E8D2] font-bold text-sm tabular-nums flex items-center justify-center shrink-0 mt-0.5">
-                    {pillar.number}
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#132629] dark:text-[#F1FAF6] mb-2 leading-snug">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-[15px] leading-[1.78] text-[#586E71] dark:text-[#CBE8DA] max-w-xl">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
+            <div className="divide-y divide-[#D8EAE9] dark:divide-[#1E3A3F] border-y border-[#D8EAE9] dark:border-[#1E3A3F]">
+              {EXPERIENCE_PILLARS.map((pillar, index) => {
+                const loc = getLocalizedPillar(pillar, lang);
+                return (
+                  <Reveal
+                    key={pillar.number}
+                    delay={index * 0.06}
+                    className="py-6 sm:py-7 flex items-start gap-5 sm:gap-6"
+                  >
+                    <span className="w-11 h-11 rounded-2xl bg-[#E6F6F5] dark:bg-[#143235] text-[#168A8B] dark:text-[#2FB3B5] font-bold text-sm tabular-nums flex items-center justify-center shrink-0 mt-0.5">
+                      {pillar.number}
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-bold text-[#132629] dark:text-[#EAF4F3] mb-2 leading-snug">
+                        {loc.title}
+                      </h3>
+                      <p className="text-[15px] leading-[1.78] text-[#586E71] dark:text-[#8FB0B2] max-w-xl">
+                        {loc.description}
+                      </p>
+                    </div>
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </div>

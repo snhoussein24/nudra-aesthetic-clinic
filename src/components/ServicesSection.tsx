@@ -8,6 +8,12 @@ import {
   type FilterTab,
   type ServiceCategory,
 } from '../data/clinicData';
+import { useLanguage } from '../i18n/LanguageContext';
+import {
+  getCategoryLabel,
+  getFilterTabLabel,
+  getLocalizedService,
+} from '../i18n/translations';
 import { ImageWithFallback } from './ImageWithFallback';
 import { Reveal } from './Reveal';
 
@@ -79,6 +85,7 @@ const QUICK_CATEGORIES: ServiceCategory[] = [
 ];
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
+  const { copy, lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<FilterTab>('الكل');
 
   const filteredServices =
@@ -89,25 +96,24 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="py-16 sm:py-24 bg-[#F7FCFC] dark:bg-[#1A6A47] border-t border-[#D8EAE9] dark:border-[#2E8C62]"
+      className="py-16 sm:py-24 bg-[#F7FCFC] dark:bg-[#0B191C] border-t border-[#D8EAE9] dark:border-[#1E3A3F]"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div className="max-w-xl">
-            <p className="text-sm font-semibold text-[#168A8B] dark:text-[#72E8D2] mb-2.5">
-              الخدمات الطبية
+            <p className="text-sm font-semibold text-[#168A8B] dark:text-[#2FB3B5] mb-2.5">
+              {copy.services.eyebrow}
             </p>
-            <h2 className="text-[clamp(1.75rem,3vw,2.4rem)] font-bold text-[#132629] dark:text-[#F1FAF6] leading-[1.3]">
-              رعاية متكاملة لبشرتك وابتسامتك
+            <h2 className="text-[clamp(1.75rem,3vw,2.4rem)] font-bold text-[#132629] dark:text-[#EAF4F3] leading-[1.3]">
+              {copy.services.title}
             </h2>
           </div>
-          <p className="text-[15px] leading-[1.7] text-[#586E71] dark:text-[#CBE8DA] max-w-md">
-            اختر التصنيف لاستعراض أبرز خدمات الجلدية والليزر وتجميل الأسنان، ويمكنك الضغط على
-            أي خدمة لتحديدها مباشرة داخل نموذج الحجز أدناه.
+          <p className="text-[15px] leading-[1.7] text-[#586E71] dark:text-[#8FB0B2] max-w-md">
+            {copy.services.subtitle}
           </p>
         </Reveal>
 
-        {/* Reference-inspired pastel service icon tiles ("Our Services" row) */}
+        {/* Quick category tiles with large, bold, vivid icons */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5 sm:gap-4 mb-8">
           {QUICK_CATEGORIES.map((category) => {
             const meta = CATEGORY_STYLE[category];
@@ -119,8 +125,8 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 onClick={() => setActiveTab((prev) => (prev === category ? 'الكل' : category))}
                 className={`card-elevated card-elevated-hover group flex flex-col items-center justify-center gap-3 rounded-2xl p-4 sm:p-5 border cursor-pointer last:col-span-2 md:last:col-span-1 ${
                   isSelected
-                    ? 'bg-white dark:bg-[#134D34] border-[#168A8B] dark:border-[#72E8D2]'
-                    : 'bg-white dark:bg-[#165A3C] border-[#D8EAE9] dark:border-[#2E8C62] hover:border-[#168A8B]/60 dark:hover:border-[#72E8D2]/60'
+                    ? 'bg-white dark:bg-[#142A2E] border-[#168A8B] dark:border-[#2FB3B5]'
+                    : 'bg-white dark:bg-[#0F2023] border-[#D8EAE9] dark:border-[#1E3A3F] hover:border-[#168A8B]/60 dark:hover:border-[#2FB3B5]/60'
                 }`}
               >
                 <span
@@ -128,19 +134,19 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 >
                   {meta.icon}
                 </span>
-                <span className="text-[14px] sm:text-[15px] font-semibold text-[#132629] dark:text-[#F1FAF6] text-center leading-snug">
-                  {category}
+                <span className="text-[14px] sm:text-[15px] font-semibold text-[#132629] dark:text-[#EAF4F3] text-center leading-snug">
+                  {getCategoryLabel(category, lang)}
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* Clean underline tabs inspired by reference profile tabs (About | Services | Reviews) */}
+        {/* Clean underline tabs */}
         <div
-          className="flex items-center gap-6 overflow-x-auto border-b border-[#D8EAE9] dark:border-[#2E8C62] mb-9 -mx-5 px-5 sm:mx-0 sm:px-0"
+          className="flex items-center gap-6 overflow-x-auto border-b border-[#D8EAE9] dark:border-[#1E3A3F] mb-9 -mx-5 px-5 sm:mx-0 sm:px-0"
           role="tablist"
-          aria-label="تصنيف خدمات العيادة"
+          aria-label={copy.services.tablistAria}
         >
           {FILTER_TABS.map((tab) => {
             const isActive = activeTab === tab;
@@ -153,16 +159,16 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 onClick={() => setActiveTab(tab)}
                 className={`relative pb-3.5 text-[14.5px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer ${
                   isActive
-                    ? 'text-[#168A8B] dark:text-[#72E8D2]'
-                    : 'text-[#586E71] dark:text-[#CBE8DA] hover:text-[#132629] dark:hover:text-[#F1FAF6]'
+                    ? 'text-[#168A8B] dark:text-[#2FB3B5]'
+                    : 'text-[#586E71] dark:text-[#8FB0B2] hover:text-[#132629] dark:hover:text-[#EAF4F3]'
                 }`}
               >
-                <span>{tab}</span>
+                <span>{getFilterTabLabel(tab, lang)}</span>
                 {isActive && (
                   <motion.span
                     layoutId="serviceTabUnderline"
                     transition={{ duration: 0.25, ease: EASE_SETTLE }}
-                    className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#168A8B] dark:bg-[#72E8D2]"
+                    className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#168A8B] dark:bg-[#2FB3B5]"
                     aria-hidden="true"
                   />
                 )}
@@ -178,6 +184,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           <AnimatePresence mode="popLayout">
             {filteredServices.map((service, index) => {
               const catMeta = CATEGORY_STYLE[service.category];
+              const loc = getLocalizedService(service, lang);
               return (
                 <motion.article
                   key={service.id}
@@ -190,20 +197,19 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     delay: Math.min(index * 0.03, 0.18),
                     ease: EASE_SETTLE,
                   }}
-                  className="card-elevated card-elevated-hover group relative min-h-[295px] sm:min-h-[315px] border border-[#C8E1E0] dark:border-[#2E8C62] hover:border-[#168A8B] dark:hover:border-[#72E8D2] rounded-2xl overflow-hidden flex flex-col justify-between bg-[#0e3538]"
+                  className="card-elevated card-elevated-hover group relative min-h-[295px] sm:min-h-[315px] border border-[#C8E1E0] dark:border-[#1E3A3F] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] rounded-2xl overflow-hidden flex flex-col justify-between bg-[#0e3538]"
                 >
                   {/* Full-bleed background photo with subtle hover zoom */}
                   <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
                     <ImageWithFallback
                       src={service.image}
-                      alt={service.imageAlt}
+                      alt={loc.imageAlt}
                       className={`w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] ${
                         service.imageClassName ?? 'object-center'
                       }`}
-                      fallbackTitle={service.name}
+                      fallbackTitle={loc.name}
                     />
-                    {/* Lighter bottom-anchored scrim so photos shine clearly across the card */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071D20]/82 via-[#0B2D31]/38 via-45% to-transparent dark:from-[#082418]/86 dark:via-[#0D3826]/44 dark:via-45% to-transparent transition-all duration-300 group-hover:from-[#071D20]/74 group-hover:via-[#0B2D31]/26 dark:group-hover:from-[#082418]/78 dark:group-hover:via-[#0D3826]/32" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071D20]/82 via-[#0B2D31]/38 via-45% to-transparent dark:from-[#040C0E]/86 dark:via-[#071a1d]/44 dark:via-45% to-transparent transition-all duration-300 group-hover:from-[#071D20]/74 group-hover:via-[#0B2D31]/26 dark:group-hover:from-[#040C0E]/78 dark:group-hover:via-[#071a1d]/32" />
                   </div>
 
                   {/* Top subtle category indicator matching vivid category tile colors */}
@@ -216,23 +222,23 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                       >
                         {catMeta.icon}
                       </span>
-                      <span>{service.category}</span>
+                      <span>{getCategoryLabel(service.category, lang)}</span>
                     </span>
                   </div>
 
                   {/* Foreground content anchored over lighter bottom gradient */}
                   <div className="relative z-10 p-5 sm:p-6 pt-16 flex flex-col justify-end">
                     <h3 className="text-[18.5px] font-bold text-white leading-snug mb-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] group-hover:text-[#9EF0F0] transition-colors">
-                      {service.name}
+                      {loc.name}
                     </h3>
 
                     <p className="text-[14px] font-bold leading-[1.7] text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
-                      {service.benefit}
+                      {loc.benefit}
                     </p>
 
-                    {service.note && (
+                    {loc.note && (
                       <p className="mt-2.5 text-[12.5px] font-medium text-[#8CECEC] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
-                        {service.note}
+                        {loc.note}
                       </p>
                     )}
 
@@ -243,7 +249,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                           strokeWidth={1.8}
                           aria-hidden="true"
                         />
-                        <span>{service.duration}</span>
+                        <span>{loc.duration}</span>
                       </span>
 
                       <button
@@ -251,9 +257,9 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                         onClick={() => onSelectService(service)}
                         className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#8EECEC] hover:text-white transition-colors duration-200 whitespace-nowrap cursor-pointer"
                       >
-                        <span>احجز هذه الخدمة</span>
+                        <span>{copy.services.bookService}</span>
                         <ArrowLeft
-                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1"
+                          className="h-3.5 w-3.5 transition-transform duration-200 ltr:rotate-180 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1"
                           aria-hidden="true"
                         />
                       </button>

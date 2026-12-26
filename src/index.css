@@ -11,13 +11,13 @@
   --color-mint-border: #d8eae9;
   --color-ink-teal: #132629;
   --color-muted-teal: #586e71;
-  --color-dark-canvas: #1f7a52;
-  --color-dark-surface: #165a3c;
-  --color-dark-elevated: #134d34;
-  --color-dark-border: #2e8c62;
-  --color-dark-ink: #f1faf6;
-  --color-dark-muted: #cbe8da;
-  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --color-dark-canvas: #091517;
+  --color-dark-surface: #0f2023;
+  --color-dark-elevated: #142a2e;
+  --color-dark-border: #1e3a3f;
+  --color-dark-ink: #eaf4f3;
+  --color-dark-muted: #8fb0b2;
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
   --font-serif-latin: "Cormorant Garamond", Georgia, serif;
 }
 
@@ -37,7 +37,7 @@
   }
 
   .dark *:focus-visible {
-    outline-color: #72e8d2;
+    outline-color: #2fb3b5;
   }
 
   h1,
@@ -62,7 +62,7 @@
 }
 
 .dark .pattern-dots {
-  background-image: radial-gradient(circle, rgba(214, 239, 227, 0.28) 2px, transparent 2px);
+  background-image: radial-gradient(circle, rgba(47, 179, 181, 0.3) 2px, transparent 2px);
 }
 
 /* Soft flowing mint/teal surface waves inspired by reference background */
@@ -75,11 +75,11 @@
 }
 
 .dark .surface-wave-bg {
-  background-color: #1f7a52;
+  background-color: #091517;
   background-image:
-    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(114, 232, 210, 0.16) 0%, rgba(114, 232, 210, 0) 68%),
-    radial-gradient(ellipse 60% 50% at 12% 82%, rgba(20, 79, 53, 0.55) 0%, rgba(20, 79, 53, 0) 65%),
-    linear-gradient(155deg, #218257 0%, #1f7a52 52%, #196443 100%);
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(22, 138, 139, 0.2) 0%, rgba(22, 138, 139, 0) 68%),
+    radial-gradient(ellipse 60% 50% at 12% 82%, rgba(47, 179, 181, 0.14) 0%, rgba(47, 179, 181, 0) 65%),
+    linear-gradient(155deg, #091517 0%, #0d1d20 52%, #081315 100%);
 }
 
 /* Tactile medical-luxury card shadows for Light & Dark modes */
@@ -91,9 +91,9 @@
 
 .dark .card-elevated {
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 14px 32px -8px rgba(8, 36, 24, 0.45),
-    0 4px 12px -2px rgba(10, 48, 31, 0.28);
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 14px 32px -8px rgba(0, 0, 0, 0.58),
+    0 4px 12px -2px rgba(22, 138, 139, 0.12);
 }
 
 .card-elevated-hover {
@@ -111,7 +111,7 @@
 
 .dark .card-elevated-hover:hover {
   box-shadow:
-    0 1px 0 rgba(114, 232, 210, 0.22) inset,
-    0 22px 46px -10px rgba(8, 36, 24, 0.58),
-    0 6px 20px -4px rgba(114, 232, 210, 0.18);
+    0 1px 0 rgba(47, 179, 181, 0.16) inset,
+    0 22px 46px -10px rgba(0, 0, 0, 0.7),
+    0 6px 20px -4px rgba(47, 179, 181, 0.22);
 }
