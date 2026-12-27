@@ -1,7 +1,7 @@
-import { CLINIC_INFO, EXPERIENCE_PILLARS } from '../data/clinicData';
+import { EXPERIENCE_PILLARS } from '../data/clinicData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getLocalizedPillar } from '../i18n/translations';
-import { ImageWithFallback } from './ImageWithFallback';
+import { ExperienceCarousel } from './ExperienceCarousel';
 import { Reveal } from './Reveal';
 
 export function ClinicExperience() {
@@ -32,14 +32,7 @@ export function ClinicExperience() {
                 className="pattern-dots absolute -bottom-3 -start-3 w-24 h-20 rounded-lg pointer-events-none hidden sm:block"
                 aria-hidden="true"
               />
-              <div className="card-elevated relative z-10 w-full aspect-[4/3] rounded-[24px] overflow-hidden border border-[#D8EAE9] dark:border-[#1E3A3F] bg-[#E3F3F2] dark:bg-[#0F2023]">
-                <ImageWithFallback
-                  src={CLINIC_INFO.suiteImage}
-                  alt={copy.experience.suiteAlt}
-                  className="w-full h-full object-cover"
-                  fallbackTitle={copy.experience.suiteFallback}
-                />
-              </div>
+              <ExperienceCarousel />
             </div>
           </Reveal>
 
