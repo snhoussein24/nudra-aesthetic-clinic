@@ -1,8 +1,9 @@
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { BRANCHES, CLINIC_INFO, buildWhatsAppUrl } from '../data/clinicData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getBranchInfo } from '../i18n/translations';
 import { BrandLogo } from './BrandLogo';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function Footer() {
   const { copy, lang } = useLanguage();
@@ -108,9 +109,9 @@ export function Footer() {
                   href={floatingWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-5 py-2.5 text-[14px] font-semibold text-white dark:text-[#072022] hover:bg-[#1B999A] dark:hover:bg-[#3FC3C5] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#1DA851] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#178F44] transition-colors shadow-[0_8px_20px_rgba(29,168,81,0.28)]"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
                   <span>{copy.footer.waCta}</span>
                 </a>
               </div>
@@ -130,9 +131,9 @@ export function Footer() {
         rel="noopener noreferrer"
         aria-label={copy.footer.floatingWaAria}
         title={copy.footer.floatingWaTitle}
-        className="fixed bottom-5 end-5 z-40 w-[52px] h-[52px] rounded-full bg-[#168A8B] dark:bg-[#2FB3B5] text-white dark:text-[#072022] border-2 border-white/80 dark:border-[#091517] shadow-[0_10px_28px_rgba(14,77,81,0.34)] flex items-center justify-center hover:bg-[#117172] dark:hover:bg-[#3FC3C5] hover:scale-105 transition-all duration-200"
+        className="fixed bottom-5 end-5 z-40 w-[56px] h-[56px] rounded-full bg-[#25D366] text-white border-2 border-white dark:border-[#091517] shadow-[0_10px_28px_rgba(37,211,102,0.42)] flex items-center justify-center hover:bg-[#1EBE5B] hover:scale-105 transition-all duration-200"
       >
-        <MessageCircle className="h-5.5 w-5.5" strokeWidth={2} aria-hidden="true" />
+        <WhatsAppIcon className="h-7 w-7" />
       </a>
     </>
   );

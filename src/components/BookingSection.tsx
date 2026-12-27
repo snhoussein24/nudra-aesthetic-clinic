@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Clock,
   MapPin,
-  MessageCircle,
   Phone,
   Sparkles,
   User,
@@ -33,6 +32,7 @@ import {
   getSlotLabel,
 } from '../i18n/translations';
 import { Reveal } from './Reveal';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 const CATEGORIES: ServiceCategory[] = [
   'الجلدية',
@@ -666,9 +666,9 @@ export function BookingSection({
                   href={buildWhatsAppUrl(whatsappConfirmMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-[#168A8B] dark:bg-[#2FB3B5] px-5 py-3 text-[14.5px] font-bold text-white dark:text-[#072022] hover:bg-[#117172] dark:hover:bg-[#3FC3C5] transition-colors whitespace-nowrap"
+                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-[#1DA851] px-5 py-3 text-[14.5px] font-bold text-white hover:bg-[#178F44] transition-colors whitespace-nowrap shadow-[0_8px_20px_rgba(29,168,81,0.28)]"
                 >
-                  <MessageCircle className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
                   <span>{copy.booking.waSendBtn}</span>
                 </a>
 

@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   Clock,
   MapPin,
-  MessageCircle,
   Users,
 } from 'lucide-react';
 import {
@@ -16,6 +15,7 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { getLocalizedMetric } from '../i18n/translations';
 import { CountUpMetric } from './CountUpMetric';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HeroProps {
   onBookClick: () => void;
@@ -113,12 +113,11 @@ export function Hero({ onBookClick }: HeroProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] rounded-xl border border-[#C6E1E0] dark:border-[#244A50] bg-white dark:bg-[#0F2023] px-6 py-3 text-[15px] font-medium text-[#0E4D51] dark:text-[#EAF4F3] hover:border-[#168A8B] dark:hover:border-[#2FB3B5] hover:bg-[#EAF4F3]/60 dark:hover:bg-[#142A2E] transition-colors duration-200 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] rounded-xl border border-[#C6E1E0] dark:border-[#244A50] bg-white dark:bg-[#0F2023] px-6 py-3 text-[15px] font-medium text-[#0E4D51] dark:text-[#EAF4F3] hover:border-[#25D366] dark:hover:border-[#25D366] hover:bg-[#25D366]/8 dark:hover:bg-[#25D366]/10 transition-colors duration-200 whitespace-nowrap"
               >
-                <MessageCircle
-                  className="h-4 w-4 shrink-0 text-[#168A8B] dark:text-[#2FB3B5]"
-                  aria-hidden="true"
-                />
+                <span className="w-6 h-6 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                  <WhatsAppIcon className="h-3.5 w-3.5" />
+                </span>
                 <span>{copy.hero.waBtn}</span>
               </a>
             </motion.div>
